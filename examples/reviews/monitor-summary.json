@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-02T02:59:12+00:00",
+  "dry_run": false,
+  "plugins": [
+    {
+      "plugin": "sql-formatter",
+      "status": "APPROVED",
+      "alerts": [
+        {
+          "type": "update_review_created",
+          "severity": "CRITICAL",
+          "message": "1.0.0 -> v1.1.0 (da7a375872ad476f0d249b355cd71a0e166e558f)",
+          "report": "examples/reviews/sql-formatter/update-78f9bfb13258-to-da7a375872ad/report.md"
+        }
+      ]
+    }
+  ],
+  "registry_errors": []
+}

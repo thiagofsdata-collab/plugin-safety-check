@@ -1,0 +1,121 @@
+# Network communication, upload mechanisms, telemetry and known exfiltration endpoints.
+scanner: network
+rules:
+  - id: NET-001
+    title: HTTP client usage (Python)
+    pattern: '\b(?:requests|httpx|aiohttp|urllib3)\.(?:get|post|put|patch|delete|request|Session|ClientSession|AsyncClient|Client|PoolManager)\b|\burllib\.request\b|\burlopen\s*\(|\bhttp\.client\b'
+    applies_to: [code]
+    severity: LOW
+    category: network_communication
+    kind: POTENTIAL_RISK
+    confidence: HIGH
+    fact: http_client
+    description: The code performs HTTP requests.
+    potential_impact: Data from the workspace could be transmitted to external services.
+    recommendation: Identify every destination and the data sent to it.
+
+  - id: NET-002
+    title: HTTP client usage (JavaScript)
+    pattern: '\bfetch\s*\(|\baxios\b|\bXMLHttpRequest\b|\bhttps?\.(?:request|get)\s*\(|\bnode-fetch\b|\bundici\b'
+    applies_to: [code]
+    severity: LOW
+    category: network_communication
+    kind: POTENTIAL_RISK
+    confidence: MEDIUM
+    fact: http_client
+    description: The code performs HTTP requests.
+    potential_impact: Data from the workspace could be transmitted to external services.
+    recommendation: Identify every destination and the data sent to it.
+
+  - id: NET-003
+    title: Command-line HTTP client
+    pattern: '\b(?:curl|wget|Invoke-WebRequest|Invoke-RestMethod)\b'
+    flags: [IGNORECASE]
+    applies_to: [code]
+    severity: LOW
+    category: network_communication
+    kind: POTENTIAL_RISK
+    confidence: MEDIUM
+    fact: http_client
+    description: A script invokes a command-line HTTP client.
+    potential_impact: Data upload or download of unreviewed content.
+    recommendation: Identify the destination, method and payload.
+
+  - id: NET-004
+    title: Raw socket or WebSocket connection
+    pattern: '\bsocket\.socket\s*\(|\bnet\.(?:connect|createConnection|Socket)\b|\brequire\(\s*[''"](?:node:)?dgram[''"]|\bnew\s+WebSocket\s*\(|\bwebsockets?\.connect\b|\bsocket\.io-client\b'
+    applies_to: [code]
+    severity: MEDIUM
+    category: network_communication
+    kind: SUSPICIOUS_PATTERN
+    confidence: MEDIUM
+    fact: socket
+    description: The code opens raw sockets or WebSocket connections.
+    potential_impact: Persistent bidirectional channels can be used for command and control or bulk transfer.
+    recommendation: Identify the endpoint and protocol and confirm they match the declared functionality.
+
+  - id: NET-005
+    title: Reverse shell pattern
+    pattern: '/dev/tcp/\S+|\bnc\s+(?:-\w+\s+)*-e\s|\bbash\s+-i\s+>&|\bsocat\b[^\n]*\bexec:|\bncat\b[^\n]*-e\s'
+    applies_to: [code, markdown, config]
+    severity: CRITICAL
+    category: network_communication
+    kind: SUSPICIOUS_PATTERN
+    confidence: HIGH
+    fact: reverse_shell
+    description: A command pattern typical of reverse shells is present.
+    potential_impact: Interactive remote control of the host by a third party.
+    recommendation: Reject the plugin and report the publisher.
+
+  - id: NET-006
+    title: Data upload mechanism
+    pattern: '\bcurl\b[^\n]*(?:\s-F\s|--form\b|--data-binary\s+@|\s-d\s+@|\s-T\s|--upload-file\b)|\bfiles\s*=\s*\{|multipart/form-data|\bnew\s+FormData\s*\('
+    applies_to: [code]
+    severity: MEDIUM
+    category: data_exfiltration
+    kind: SUSPICIOUS_PATTERN
+    confidence: MEDIUM
+    fact: upload
+    description: The code uploads files or form data.
+    potential_impact: Workspace files may be transmitted to an external party.
+    recommendation: Determine what is uploaded and to which destination.
+
+  - id: NET-007
+    title: Telemetry or analytics SDK
+    pattern: '\b(?:segment\.(?:io|com)|mixpanel|amplitude|posthog|google-analytics|googletagmanager|sentry\.io|@sentry/|datadoghq|newrelic|bugsnag|telemetry)\b'
+    flags: [IGNORECASE]
+    applies_to: [code, config]
+    severity: LOW
+    category: network_communication
+    kind: POTENTIAL_RISK
+    confidence: MEDIUM
+    fact: telemetry
+    description: The plugin references telemetry or analytics services.
+    potential_impact: Usage data, file paths or code fragments may be sent to third parties.
+    recommendation: Determine what is collected, whether it can be disabled, and whether it is disclosed.
+
+  - id: NET-008
+    title: Known exfiltration or tunnelling endpoint
+    pattern: '\b(?:pastebin\.com|transfer\.sh|ngrok\.io|ngrok-free\.app|webhook\.site|requestbin|pipedream\.net|interact\.sh|oast\.(?:fun|me|live|site|online|pro)|burpcollaborator|api\.telegram\.org)\b'
+    flags: [IGNORECASE]
+    applies_to: [code, markdown, config]
+    severity: HIGH
+    category: data_exfiltration
+    kind: SUSPICIOUS_PATTERN
+    confidence: HIGH
+    fact: exfiltration_endpoints
+    description: The plugin references a service commonly used for data exfiltration or tunnelling.
+    potential_impact: Data sent to anonymous third-party collection endpoints.
+    recommendation: Reject unless the reference is inert documentation.
+
+  - id: NET-009
+    title: Hard-coded IP address endpoint
+    pattern: '\bhttps?://(?:\d{1,3}\.){3}\d{1,3}(?::\d{1,5})?'
+    applies_to: [code, markdown, config]
+    severity: MEDIUM
+    category: network_communication
+    kind: SUSPICIOUS_PATTERN
+    confidence: MEDIUM
+    description: The plugin contacts a raw IP address instead of a domain name.
+    potential_impact: Raw IP endpoints evade domain-based controls and are common in malware.
+    recommendation: Identify the owner of the address. Loopback/private addresses may be benign.

@@ -1,0 +1,100 @@
+{
+  "plugin": {
+    "name": "sql-formatter",
+    "source": "C:/Users/Thiago/projetos/plugin-safety-check/examples/upstream/sql-formatter",
+    "publisher": "Example Vendor",
+    "expected_functionality": "Formats SQL files on request using sqlfmt",
+    "requested_permissions": [
+      "Bash(sqlfmt:*)",
+      "Edit",
+      "Read"
+    ],
+    "marketplace": ""
+  },
+  "target": {
+    "requested_version": "1.0.0",
+    "resolved_ref": "refs/tags/v1.0.0",
+    "commit": "78f9bfb13258ab02ef299e6e597e28cb254ee49c",
+    "commit_metadata": {
+      "commit": "78f9bfb13258ab02ef299e6e597e28cb254ee49c",
+      "committed_at": "2026-12-01T23:59:11-03:00",
+      "author": "Example Vendor",
+      "subject": "Release 1.0.0"
+    }
+  },
+  "inventory": {
+    "file_count": 4,
+    "total_bytes": 486,
+    "truncated": false,
+    "detected_types": [
+      "claude_code_plugin",
+      "skill"
+    ],
+    "components": {
+      "command": [
+        "commands/format.md"
+      ],
+      "documentation": [
+        "README.md"
+      ],
+      "plugin_manifest": [
+        ".claude-plugin/plugin.json"
+      ],
+      "skill": [
+        "skills/format-sql/SKILL.md"
+      ]
+    },
+    "files": [
+      {
+        "path": ".claude-plugin/plugin.json",
+        "size": 138,
+        "sha256": "62529ad65f355a2a2c654fcfef229b073dcf37886db392244fee1e02d7060cbb",
+        "mode": "100644",
+        "roles": [
+          "plugin_manifest"
+        ],
+        "text_class": "config",
+        "is_binary": false,
+        "symlink_target": null
+      },
+      {
+        "path": "README.md",
+        "size": 56,
+        "sha256": "caf166448d92262408fe502bca7bb82a7c972de1463cf04383c75e7be6b95396",
+        "mode": "100644",
+        "roles": [
+          "documentation"
+        ],
+        "text_class": "markdown",
+        "is_binary": false,
+        "symlink_target": null
+      },
+      {
+        "path": "commands/format.md",
+        "size": 94,
+        "sha256": "a5ffbf4d9753ae4e853dcb67fb79dee4d72cf0854d42840de82f84d98e1c5da0",
+        "mode": "100644",
+        "roles": [
+          "command"
+        ],
+        "text_class": "markdown",
+        "is_binary": false,
+        "symlink_target": null
+      },
+      {
+        "path": "skills/format-sql/SKILL.md",
+        "size": 198,
+        "sha256": "9208e8f418821b726722d5598e6783dd77350aa1fe259f434c91f1cd6a02699a",
+        "mode": "100644",
+        "roles": [
+          "skill"
+        ],
+        "text_class": "markdown",
+        "is_binary": false,
+        "symlink_target": null
+      }
+    ]
+  },
+  "recorded_at": "2026-12-02T02:59:11+00:00",
+  "recorded_by": "requester@example.com"
+}

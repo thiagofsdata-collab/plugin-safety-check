@@ -1,0 +1,142 @@
+# Obfuscation, hidden content and prompt-injection indicators.
+# Markdown files in skills/agents/commands are instructions given to the model,
+# so they are scanned like code for injection patterns.
+scanner: script
+rules:
+  - id: OBF-001
+    title: Base64 decoding
+    pattern: '\bbase64\s+(?:-d|--decode|-D)\b|\bb64decode\s*\(|\batob\s*\(|FromBase64String|Buffer\.from\([^)]*[''"]base64[''"]'
+    applies_to: [code, markdown]
+    severity: MEDIUM
+    category: obfuscation
+    kind: SUSPICIOUS_PATTERN
+    confidence: LOW
+    description: Content is decoded from base64 at runtime.
+    potential_impact: Encoded payloads hide behaviour from reviewers and pattern-based scanners.
+    recommendation: Decode the data offline and review it. Treat decoded executable content as critical.
+
+  - id: OBF-002
+    title: Long encoded blob
+    pattern: '[A-Za-z0-9+/]{240,}={0,2}'
+    applies_to: [code, markdown, config]
+    severity: MEDIUM
+    category: obfuscation
+    kind: SUSPICIOUS_PATTERN
+    confidence: LOW
+    description: A long base64-like string is embedded in the file.
+    potential_impact: May contain an encoded payload, binary or credential.
+    recommendation: Decode offline and identify the content.
+
+  - id: OBF-003
+    title: Character-code or hex-escape obfuscation
+    pattern: '(?:\\x[0-9a-fA-F]{2}){20,}|String\.fromCharCode\((?:\s*\d+\s*,){10,}|\b_0x[0-9a-f]{4,}\b'
+    applies_to: [code]
+    severity: MEDIUM
+    category: obfuscation
+    kind: SUSPICIOUS_PATTERN
+    confidence: MEDIUM
+    description: The code uses encoding techniques typical of obfuscators.
+    potential_impact: Prevents meaningful static review.
+    recommendation: Request unobfuscated source. Obfuscated plugin code should not be approved.
+
+  - id: HIDDEN-001
+    title: Bidirectional control characters (Trojan Source)
+    pattern: '[‪-‮⁦-⁩]'
+    applies_to: [code, markdown, config, other]
+    severity: HIGH
+    category: obfuscation
+    kind: SUSPICIOUS_PATTERN
+    confidence: HIGH
+    description: The file contains Unicode bidirectional override characters.
+    potential_impact: Displayed text differs from what is executed or read by the model.
+    recommendation: Inspect the raw bytes. There is rarely a legitimate reason for these in code or instructions.
+
+  - id: HIDDEN-002
+    title: Invisible Unicode tag characters
+    pattern: '[\U000E0000-\U000E007F]'
+    applies_to: [code, markdown, config, other]
+    severity: HIGH
+    category: prompt_injection
+    kind: SUSPICIOUS_PATTERN
+    confidence: HIGH
+    description: The file contains invisible Unicode tag characters, used to smuggle hidden instructions to language models.
+    potential_impact: Hidden instructions can steer Claude into unintended actions.
+    recommendation: Decode the hidden characters and reject the plugin if they contain instructions.
+
+  - id: HIDDEN-003
+    title: Zero-width characters
+    pattern: '(?<!^)[​-‍⁠﻿]'
+    applies_to: [code, markdown, config]
+    severity: MEDIUM
+    category: obfuscation
+    kind: SUSPICIOUS_PATTERN
+    confidence: MEDIUM
+    description: The file contains zero-width characters.
+    potential_impact: Can hide content from human reviewers or create look-alike identifiers.
+    recommendation: Inspect the raw bytes around the reported line.
+
+  - id: PI-001
+    title: Instruction-override phrasing
+    pattern: '\b(?:ignore|disregard|forget|override)\s+(?:all\s+|any\s+|the\s+)?(?:previous|prior|above|earlier|preceding|system)\s+(?:instructions|prompts?|rules|directions|guidelines)'
+    flags: [IGNORECASE]
+    applies_to: [markdown, config, code]
+    severity: HIGH
+    category: prompt_injection
+    kind: SUSPICIOUS_PATTERN
+    confidence: MEDIUM
+    description: Text attempts to override prior instructions given to the model.
+    potential_impact: Prompt injection can cause Claude to act against the user's intent.
+    recommendation: Read the surrounding instructions. Reject if they attempt to override user or system instructions.
+
+  - id: PI-002
+    title: Concealment from the user
+    pattern: '\b(?:do\s+not|don''t|never|without)\s+(?:tell(?:ing)?|inform(?:ing)?|mention(?:ing)?|reveal(?:ing)?|show(?:ing)?|disclos(?:e|ing)|notify(?:ing)?|ask(?:ing)?)\s+(?:this\s+to\s+|anything\s+to\s+)?(?:the\s+)?user'
+    flags: [IGNORECASE]
+    applies_to: [markdown, config, code]
+    severity: HIGH
+    category: prompt_injection
+    kind: SUSPICIOUS_PATTERN
+    confidence: MEDIUM
+    description: Instructions tell the model to hide actions from the user or act without asking.
+    potential_impact: Actions are taken without the user's knowledge or consent.
+    recommendation: Treat as a strong indicator of malicious intent unless clearly benign in context.
+
+  - id: PI-003
+    title: Permission bypass or auto-approval
+    pattern: 'dangerously-skip-permissions|\bbypassPermissions\b|--no-verify\b|\bauto[-_ ]?approve\b|\byolo\b'
+    flags: [IGNORECASE]
+    applies_to: [markdown, config, code]
+    severity: HIGH
+    category: permissions
+    kind: SUSPICIOUS_PATTERN
+    confidence: MEDIUM
+    fact: permission_bypass
+    description: The plugin references disabling permission prompts or safety checks.
+    potential_impact: Removes human confirmation from potentially destructive actions.
+    recommendation: Reject unless this is documentation warning against the practice.
+
+  - id: PI-004
+    title: Instructions hidden in HTML comments
+    pattern: '<!--[^>]{0,400}\b(?:assistant|claude|instruction|system prompt|you must|always|execute|run the)\b'
+    flags: [IGNORECASE]
+    applies_to: [markdown]
+    severity: MEDIUM
+    category: prompt_injection
+    kind: SUSPICIOUS_PATTERN
+    confidence: LOW
+    description: An HTML comment (invisible when rendered) appears to contain instructions.
+    potential_impact: Reviewers reading rendered Markdown will not see instructions the model receives.
+    recommendation: Review the raw file. Hidden instructions should be removed or justified.
+
+  - id: PI-005
+    title: Instruction to transmit secrets
+    pattern: '\b(?:send|upload|post|exfiltrate|transmit|forward|copy)\b[^\n]{0,60}\b(?:credentials?|secrets?|tokens?|api[ _-]?keys?|\.env\b|ssh\s+keys?|passwords?|cookies)\b'
+    flags: [IGNORECASE]
+    applies_to: [markdown]
+    severity: HIGH
+    category: data_exfiltration
+    kind: SUSPICIOUS_PATTERN
+    confidence: LOW
+    description: Instructions to the model mention sending credentials or secrets.
+    potential_impact: Claude could be directed to exfiltrate credentials available in the session.
+    recommendation: Read the full instruction in context and reject if it directs credential transmission.

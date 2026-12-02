@@ -1,0 +1,6 @@
+# Example configuration used by generate_examples.py.
+# allow_local_repositories is enabled ONLY because the example upstream is a local synthetic repository.
+registry_dir: registry
+reviews_dir: reviews
+work_dir: .work
+allow_local_repositories: true

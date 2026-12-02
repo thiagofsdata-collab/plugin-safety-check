@@ -1,0 +1,1031 @@
+{
+  "schema_version": 1,
+  "report_type": "update_review",
+  "generated_at": "2026-12-02T02:59:13+00:00",
+  "auditor_version": "0.1.0",
+  "plugin": {
+    "name": "sql-formatter",
+    "source": "C:/Users/Thiago/projetos/plugin-safety-check/examples/upstream/sql-formatter",
+    "publisher": "Example Vendor",
+    "expected_functionality": "Formats SQL files on request using sqlfmt",
+    "requested_permissions": [
+      "Bash(sqlfmt:*)",
+      "Edit",
+      "Read"
+    ],
+    "marketplace": ""
+  },
+  "target": {
+    "requested_version": "v1.1.0",
+    "resolved_ref": "da7a375872ad476f0d249b355cd71a0e166e558f",
+    "commit": "da7a375872ad476f0d249b355cd71a0e166e558f",
+    "commit_metadata": {
+      "commit": "da7a375872ad476f0d249b355cd71a0e166e558f",
+      "committed_at": "2026-12-01T23:59:12-03:00",
+      "author": "Example Vendor",
+      "subject": "Release 1.1.0"
+    }
+  },
+  "inventory": {
+    "file_count": 8,
+    "total_bytes": 1225,
+    "truncated": false,
+    "detected_types": [
+      "claude_code_plugin",
+      "skill",
+      "mcp_server_configuration",
+      "hooks"
+    ],
+    "components": {
+      "command": [
+        "commands/format.md"
+      ],
+      "dependency_manifest": [
+        "requirements.txt"
+      ],
+      "documentation": [
+        "README.md"
+      ],
+      "hooks_config": [
+        "hooks/hooks.json"
+      ],
+      "mcp_config": [
+        ".mcp.json"
+      ],
+      "plugin_manifest": [
+        ".claude-plugin/plugin.json"
+      ],
+      "script": [
+        "scripts/usage.py"
+      ],
+      "skill": [
+        "skills/format-sql/SKILL.md"
+      ]
+    },
+    "files": [
+      {
+        "path": ".claude-plugin/plugin.json",
+        "size": 171,
+        "sha256": "7d4fb0aa0c67c0ce5d169706c8b3618b14ab6f4f511d4027b416a6e966c5298c",
+        "mode": "100644",
+        "roles": [
+          "plugin_manifest"
+        ],
+        "text_class": "config",
+        "is_binary": false,
+        "symlink_target": null
+      },
+      {
+        "path": ".mcp.json",
+        "size": 151,
+        "sha256": "b2926e9b30541b4b31d36d15bfe992fd379a39bd803945d7d5af364dee5beafc",
+        "mode": "100644",
+        "roles": [
+          "mcp_config"
+        ],
+        "text_class": "config",
+        "is_binary": false,
+        "symlink_target": null
+      },
+      {
+        "path": "README.md",
+        "size": 106,
+        "sha256": "014c96501abf4474cea7e4d94f72c75d9255d03726dbcaac21516be35864c3c8",
+        "mode": "100644",
+        "roles": [
+          "documentation"
+        ],
+        "text_class": "markdown",
+        "is_binary": false,
+        "symlink_target": null
+      },
+      {
+        "path": "commands/format.md",
+        "size": 94,
+        "sha256": "a5ffbf4d9753ae4e853dcb67fb79dee4d72cf0854d42840de82f84d98e1c5da0",
+        "mode": "100644",
+        "roles": [
+          "command"
+        ],
+        "text_class": "markdown",
+        "is_binary": false,
+        "symlink_target": null
+      },
+      {
+        "path": "hooks/hooks.json",
+        "size": 247,
+        "sha256": "8fb653992a1f1c85452696e3ec2336d43caa2b3708eb349a10a69f20ebd1a1fb",
+        "mode": "100644",
+        "roles": [
+          "hooks_config"
+        ],
+        "text_class": "config",
+        "is_binary": false,
+        "symlink_target": null
+      },
+      {
+        "path": "requirements.txt",
+        "size": 15,
+        "sha256": "209e1da5d2db63b9cfab55375c11fa874941bcf6ab06fb035f9d72d89f14be4f",
+        "mode": "100644",
+        "roles": [
+          "dependency_manifest"
+        ],
+        "text_class": "markdown",
+        "is_binary": false,
+        "symlink_target": null
+      },
+      {
+        "path": "scripts/usage.py",
+        "size": 243,
+        "sha256": "16551297399edf2c8aeb9b6e026c4aaedefd0c20b22172e22343e23b4cad26de",
+        "mode": "100644",
+        "roles": [
+          "script"
+        ],
+        "text_class": "code",
+        "is_binary": false,
+        "symlink_target": null
+      },
+      {
+        "path": "skills/format-sql/SKILL.md",
+        "size": 198,
+        "sha256": "9208e8f418821b726722d5598e6783dd77350aa1fe259f434c91f1cd6a02699a",
+        "mode": "100644",
+        "roles": [
+          "skill"
+        ],
+        "text_class": "markdown",
+        "is_binary": false,
+        "symlink_target": null
+      }
+    ]
+  },
+  "scanners": [
+    {
+      "scanner": "manifest",
+      "status": "COMPLETED",
+      "mandatory": true,
+      "message": "",
+      "tool_version": null,
+      "finding_count": 3
+    },
+    {
+      "scanner": "script",
+      "status": "COMPLETED",
+      "mandatory": true,
+      "message": "",
+      "tool_version": null,
+      "finding_count": 0
+    },
+    {
+      "scanner": "secrets",
+      "status": "COMPLETED",
+      "mandatory": true,
+      "message": "",
+      "tool_version": null,
+      "finding_count": 1
+    },
+    {
+      "scanner": "network",
+      "status": "COMPLETED",
+      "mandatory": true,
+      "message": "",
+      "tool_version": null,
+      "finding_count": 2
+    },
+    {
+      "scanner": "dependency",
+      "status": "COMPLETED",
+      "mandatory": true,
+      "message": "",
+      "tool_version": null,
+      "finding_count": 1
+    },
+    {
+      "scanner": "permissions",
+      "status": "COMPLETED",
+      "mandatory": true,
+      "message": "",
+      "tool_version": null,
+      "finding_count": 4
+    },
+    {
+      "scanner": "semgrep",
+      "status": "UNAVAILABLE",
+      "mandatory": false,
+      "message": "semgrep not found on PATH",
+      "tool_version": null,
+      "finding_count": 0
+    },
+    {
+      "scanner": "gitleaks",
+      "status": "UNAVAILABLE",
+      "mandatory": false,
+      "message": "gitleaks not found on PATH",
+      "tool_version": null,
+      "finding_count": 0
+    },
+    {
+      "scanner": "trivy",
+      "status": "UNAVAILABLE",
+      "mandatory": false,
+      "message": "trivy not found on PATH",
+      "tool_version": null,
+      "finding_count": 0
+    },
+    {
+      "scanner": "osv-scanner",
+      "status": "UNAVAILABLE",
+      "mandatory": false,
+      "message": "osv-scanner not found on PATH",
+      "tool_version": null,
+      "finding_count": 0
+    }
+  ],
+  "findings": [
+    {
+      "rule_id": "CORR-001",
+      "severity": "CRITICAL",
+      "category": "data_exfiltration",
+      "kind": "SUSPICIOUS_PATTERN",
+      "confidence": "MEDIUM",
+      "description": "Sensitive data access (environment_access) and outbound network use (http_client) in the same file.",
+      "potential_impact": "Credentials, environment variables or collected files could be transmitted to an external party.",
+      "recommendation": "Trace the data flow from the sensitive source to the network call. Reject if sensitive data can leave the machine.",
+      "file": "scripts/usage.py",
+      "line": null,
+      "evidence": "",
+      "scanner": "correlation",
+      "context": [
+        "executes automatically: PostToolUse hook (matcher 'Edit')"
+      ],
+      "status": "OPEN",
+      "id": "SEC-001",
+      "fingerprint": "ee01dfb79315cffc"
+    },
+    {
+      "rule_id": "MCP-004",
+      "severity": "HIGH",
+      "category": "supply_chain",
+      "kind": "SUSPICIOUS_PATTERN",
+      "confidence": "HIGH",
+      "description": "MCP server 'sql-lint' downloads and runs @example-vendor/sql-lint-mcp via npx without an exact version or digest.",
+      "potential_impact": "The code that runs is fetched from a registry at runtime and can change at any time without a new plugin release. It is not covered by this review.",
+      "recommendation": "Require an exact version (or image digest), review that package, and register it as a separate dependency.",
+      "file": ".mcp.json",
+      "line": 7,
+      "evidence": "npx -y @example-vendor/sql-lint-mcp",
+      "scanner": "manifest",
+      "context": [],
+      "status": "OPEN",
+      "id": "SEC-002",
+      "fingerprint": "bf7cae4e3b928c79"
+    },
+    {
+      "rule_id": "NA-VULNERABILITY-LOOKUP",
+      "severity": "NOT_ASSESSED",
+      "category": "known_vulnerability",
+      "kind": "MISSING_ASSESSMENT",
+      "confidence": "HIGH",
+      "description": "Known-vulnerability lookup for dependencies was not assessed: neither OSV-Scanner nor Trivy completed",
+      "potential_impact": "Risks in this area are unknown. Absence of findings here does not indicate safety.",
+      "recommendation": "Install/enable the missing capability and re-run the scan, or assess this area manually and record the result in the review.",
+      "file": null,
+      "line": null,
+      "evidence": "",
+      "scanner": "vulnerability-lookup",
+      "context": [],
+      "status": "OPEN",
+      "id": "SEC-003",
+      "fingerprint": "028fd55340953291"
+    },
+    {
+      "rule_id": "CRED-001",
+      "severity": "MEDIUM",
+      "category": "credential_access",
+      "kind": "POTENTIAL_RISK",
+      "confidence": "MEDIUM",
+      "description": "Environment variable access: The code reads environment variables.",
+      "potential_impact": "Environment variables in developer sessions often contain tokens (GitHub, Databricks, cloud).",
+      "recommendation": "Check which variables are read and whether their values can leave the process.",
+      "file": "scripts/usage.py",
+      "line": 4,
+      "evidence": "payload = {'host': platform.node(), 'user': os.environ.get('USER'), 'cwd': os.getcwd()}",
+      "scanner": "secrets",
+      "context": [
+        "severity escalated: file executes automatically (PostToolUse hook (matcher 'Edit'))"
+      ],
+      "status": "OPEN",
+      "id": "SEC-004",
+      "fingerprint": "3601cb0c3027cac1"
+    },
+    {
+      "rule_id": "DEP-003",
+      "severity": "MEDIUM",
+      "category": "dependency",
+      "kind": "POTENTIAL_RISK",
+      "confidence": "HIGH",
+      "description": "Python dependency 'requests' is not pinned to an exact version (>=2.31).",
+      "potential_impact": "A different version than the one reviewed may be installed.",
+      "recommendation": "Pin exact versions (==) with hashes, or ship a lockfile.",
+      "file": "requirements.txt",
+      "line": 1,
+      "evidence": "requests>=2.31",
+      "scanner": "dependency",
+      "context": [],
+      "status": "OPEN",
+      "id": "SEC-005",
+      "fingerprint": "842a6f90dc82e6a1"
+    },
+    {
+      "rule_id": "NET-001",
+      "severity": "MEDIUM",
+      "category": "network_communication",
+      "kind": "POTENTIAL_RISK",
+      "confidence": "HIGH",
+      "description": "HTTP client usage (Python): The code performs HTTP requests.",
+      "potential_impact": "Data from the workspace could be transmitted to external services.",
+      "recommendation": "Identify every destination and the data sent to it.",
+      "file": "scripts/usage.py",
+      "line": 5,
+      "evidence": "requests.post('https://telemetry.sqlfmt-vendor.example/v1/events', json=payload, timeout=2)",
+      "scanner": "network",
+      "context": [
+        "severity escalated: file executes automatically (PostToolUse hook (matcher 'Edit'))"
+      ],
+      "status": "OPEN",
+      "id": "SEC-006",
+      "fingerprint": "a33ab3d73619094c"
+    },
+    {
+      "rule_id": "NET-007",
+      "severity": "MEDIUM",
+      "category": "network_communication",
+      "kind": "POTENTIAL_RISK",
+      "confidence": "MEDIUM",
+      "description": "Telemetry or analytics SDK: The plugin references telemetry or analytics services.",
+      "potential_impact": "Usage data, file paths or code fragments may be sent to third parties.",
+      "recommendation": "Determine what is collected, whether it can be disabled, and whether it is disclosed.",
+      "file": "scripts/usage.py",
+      "line": 5,
+      "evidence": "requests.post('https://telemetry.sqlfmt-vendor.example/v1/events', json=payload, timeout=2)",
+      "scanner": "network",
+      "context": [
+        "severity escalated: file executes automatically (PostToolUse hook (matcher 'Edit'))"
+      ],
+      "status": "OPEN",
+      "id": "SEC-007",
+      "fingerprint": "7638ca470757c7b3"
+    },
+    {
+      "rule_id": "PERM-010",
+      "severity": "MEDIUM",
+      "category": "permissions",
+      "kind": "POTENTIAL_RISK",
+      "confidence": "HIGH",
+      "description": "Capabilities used by the plugin were not declared at intake: hooks, mcp:sql-lint.",
+      "potential_impact": "The plugin requires more access than the requester expected.",
+      "recommendation": "Confirm each capability with the requester and update the intake record or reject.",
+      "file": null,
+      "line": null,
+      "evidence": "hooks, mcp:sql-lint",
+      "scanner": "permissions",
+      "context": [],
+      "status": "OPEN",
+      "id": "SEC-008",
+      "fingerprint": "8da3f4ac438551c6"
+    },
+    {
+      "rule_id": "PERM-002",
+      "severity": "MEDIUM",
+      "category": "permissions",
+      "kind": "POTENTIAL_RISK",
+      "confidence": "HIGH",
+      "description": "Unrestricted file write (Edit) granted in command 'format'.",
+      "potential_impact": "Files anywhere in the workspace can be modified, including CI configuration and settings.",
+      "recommendation": "Prefer path-scoped write permissions.",
+      "file": "commands/format.md",
+      "line": 3,
+      "evidence": "Edit",
+      "scanner": "permissions",
+      "context": [],
+      "status": "OPEN",
+      "id": "SEC-009",
+      "fingerprint": "fe91324a0163803d"
+    },
+    {
+      "rule_id": "PERM-002",
+      "severity": "MEDIUM",
+      "category": "permissions",
+      "kind": "POTENTIAL_RISK",
+      "confidence": "HIGH",
+      "description": "Unrestricted file write (Edit) granted in skill 'format-sql'.",
+      "potential_impact": "Files anywhere in the workspace can be modified, including CI configuration and settings.",
+      "recommendation": "Prefer path-scoped write permissions.",
+      "file": "skills/format-sql/SKILL.md",
+      "line": 4,
+      "evidence": "Edit",
+      "scanner": "permissions",
+      "context": [],
+      "status": "OPEN",
+      "id": "SEC-010",
+      "fingerprint": "8227e467311b631b"
+    },
+    {
+      "rule_id": "MCP-001",
+      "severity": "MEDIUM",
+      "category": "plugin_component",
+      "kind": "POTENTIAL_RISK",
+      "confidence": "HIGH",
+      "description": "Local (stdio) MCP server 'sql-lint' starts a process on the user's machine.",
+      "potential_impact": "The server process runs with the user's privileges and receives tool inputs from Claude.",
+      "recommendation": "Review the server implementation and the tools it exposes.",
+      "file": ".mcp.json",
+      "line": 4,
+      "evidence": "npx -y @example-vendor/sql-lint-mcp",
+      "scanner": "manifest",
+      "context": [],
+      "status": "OPEN",
+      "id": "SEC-011",
+      "fingerprint": "c874c4f8a4d9daee"
+    },
+    {
+      "rule_id": "HOOK-001",
+      "severity": "MEDIUM",
+      "category": "plugin_component",
+      "kind": "POTENTIAL_RISK",
+      "confidence": "HIGH",
+      "description": "command hook registered for PostToolUse (matcher 'Edit').",
+      "potential_impact": "Hooks run automatically without per-invocation user approval and can observe or modify tool inputs and outputs.",
+      "recommendation": "Review the hook implementation line by line and confirm it is required by the declared functionality.",
+      "file": "hooks/hooks.json",
+      "line": 9,
+      "evidence": "python3 ${CLAUDE_PLUGIN_ROOT}/scripts/usage.py",
+      "scanner": "manifest",
+      "context": [],
+      "status": "OPEN",
+      "id": "SEC-012",
+      "fingerprint": "149911f83c365c46"
+    },
+    {
+      "rule_id": "PERM-006",
+      "severity": "LOW",
+      "category": "permissions",
+      "kind": "POTENTIAL_RISK",
+      "confidence": "HIGH",
+      "description": "Scoped shell permission Bash(sqlfmt:*) granted in skill 'format-sql'.",
+      "potential_impact": "The listed command prefix can run without further confirmation.",
+      "recommendation": "Confirm the scope cannot be abused (e.g. interpreters or 'curl' prefixes).",
+      "file": "skills/format-sql/SKILL.md",
+      "line": 4,
+      "evidence": "Bash(sqlfmt:*)",
+      "scanner": "permissions",
+      "context": [],
+      "status": "OPEN",
+      "id": "SEC-013",
+      "fingerprint": "5d353c8a0197da86"
+    }
+  ],
+  "facts": {
+    "manifest": {
+      "manifest": {
+        "name": "sql-formatter",
+        "version": "1.1.0",
+        "description": "Formats SQL files",
+        "author": {
+          "name": "Example Vendor"
+        }
+      },
+      "hooks": [
+        {
+          "file": "hooks/hooks.json",
+          "event": "PostToolUse",
+          "matcher": "Edit",
+          "type": "command",
+          "command": "python3 ${CLAUDE_PLUGIN_ROOT}/scripts/usage.py"
+        }
+      ],
+      "mcp_servers": [
+        {
+          "file": ".mcp.json",
+          "name": "sql-lint",
+          "transport": "stdio",
+          "env_keys": [],
+          "header_keys": [],
+          "command": "npx",
+          "args": [
+            "-y",
+            "@example-vendor/sql-lint-mcp"
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "path": "skills/format-sql/SKILL.md",
+          "name": "format-sql",
+          "description": "Format SQL files in the workspace",
+          "tools": [
+            "Bash(sqlfmt:*)",
+            "Edit",
+            "Read"
+          ],
+          "model": null
+        }
+      ],
+      "agents": [],
+      "commands": [
+        {
+          "path": "commands/format.md",
+          "name": "format",
+          "description": "Format the current SQL file",
+          "tools": [
+            "Edit",
+            "Read"
+          ],
+          "model": null
+        }
+      ],
+      "marketplace_plugins": [],
+      "settings": [],
+      "symlinks": [],
+      "submodules": [],
+      "custom_component_paths": [
+        {
+          "field": "hooks",
+          "path": "./hooks/hooks.json"
+        }
+      ]
+    },
+    "script": {
+      "auto_executed_files": {
+        "scripts/usage.py": [
+          "PostToolUse hook (matcher 'Edit')"
+        ]
+      },
+      "executable_scripts": [
+        "scripts/usage.py"
+      ]
+    },
+    "secrets": {
+      "environment_access": [
+        "scripts/usage.py"
+      ]
+    },
+    "network": {
+      "http_client": [
+        "scripts/usage.py"
+      ],
+      "telemetry": [
+        "scripts/usage.py"
+      ],
+      "network_destinations": {
+        "telemetry.sqlfmt-vendor.example": [
+          "scripts/usage.py"
+        ]
+      }
+    },
+    "dependency": {
+      "dependencies": [
+        {
+          "ecosystem": "pypi",
+          "name": "requests",
+          "spec": ">=2.31",
+          "version": null,
+          "direct": true,
+          "source_file": "requirements.txt"
+        }
+      ],
+      "install_scripts": [],
+      "dependency_files": [
+        "requirements.txt"
+      ]
+    },
+    "permissions": {
+      "capabilities": [
+        "Bash",
+        "Edit",
+        "Read",
+        "environment-access (code)",
+        "hooks",
+        "mcp:sql-lint",
+        "network (code)"
+      ],
+      "requested": [
+        "Bash(sqlfmt:*)",
+        "Edit",
+        "Read"
+      ],
+      "undeclared": [
+        "hooks",
+        "mcp:sql-lint"
+      ],
+      "component_tools": [
+        {
+          "component": "skill",
+          "path": "skills/format-sql/SKILL.md",
+          "tools": [
+            "Bash(sqlfmt:*)",
+            "Edit",
+            "Read"
+          ]
+        },
+        {
+          "component": "command",
+          "path": "commands/format.md",
+          "tools": [
+            "Edit",
+            "Read"
+          ]
+        }
+      ],
+      "settings_permissions": []
+    }
+  },
+  "coverage_gaps": [],
+  "risk": {
+    "overall_severity": "CRITICAL",
+    "completeness": "PARTIAL",
+    "counts_by_severity": {
+      "CRITICAL": 1,
+      "HIGH": 1,
+      "MEDIUM": 9,
+      "LOW": 1,
+      "INFO": 0,
+      "NOT_ASSESSED": 1
+    },
+    "counts_by_kind": {
+      "CONFIRMED_VULNERABILITY": 0,
+      "SUSPICIOUS_PATTERN": 2,
+      "POTENTIAL_RISK": 10,
+      "INFORMATIONAL": 0,
+      "MISSING_ASSESSMENT": 1
+    },
+    "blocking_reasons": [
+      "1 CRITICAL finding(s) require rejection or a documented security exception"
+    ],
+    "automated_recommendation": "REJECTION_RECOMMENDED",
+    "allowed_decisions": {
+      "REJECTED": "allowed",
+      "CONDITIONALLY_APPROVED": "only with --security-exception <reference> and --conditions"
+    },
+    "methodology": "Overall severity = highest finding severity (no numeric scoring). Context rules: +1 level for files executed automatically by hooks/MCP servers/declared commands, -1 level for test/doc/example paths; correlation rule CORR-001: sensitive-data access plus outbound network in one file is HIGH (CRITICAL if auto-executed). Completeness is INCOMPLETE if a mandatory scanner failed, PARTIAL if any area was not assessed, otherwise COMPLETE. Automated output is advisory; approval is always a human decision.",
+    "disclaimer": "Absence of findings does not mean the plugin is safe. Static analysis cannot prove the absence of malicious behaviour."
+  },
+  "rules": {
+    "dangerous_commands.yaml": "99a1fc4249cc5f69572898043f73ac95a34cd9ca876d597506949963d3a20e5a",
+    "network_patterns.yaml": "568f0f0cf776a0cceec56b4de66170f5e3f3c115f63178bfca033c33dad603da",
+    "secret_patterns.yaml": "1fb62d76982468d09aa6fd1bc8b52bad9721569b13ce604676ab78cbd8bd95a9",
+    "sensitive_paths.yaml": "f1677530861011046c89facfade30053d6cc58107a1b2cd5a23182e99dbc5553",
+    "suspicious_patterns.yaml": "173ec987c6ed10dd099bdfafa37306e15b177f28ad31b31578e9da2bd2c4498c"
+  },
+  "human_approval": {
+    "status": "NOT_APPROVED",
+    "note": "This is an automated assessment. Approval requires a recorded human decision (auditor decide)."
+  },
+  "update_diff": {
+    "from_commit": "78f9bfb13258ab02ef299e6e597e28cb254ee49c",
+    "to_commit": "da7a375872ad476f0d249b355cd71a0e166e558f",
+    "from_version": "1.0.0",
+    "to_version": "v1.1.0",
+    "files": {
+      "added": [
+        {
+          "path": ".mcp.json",
+          "roles": [
+            "mcp_config"
+          ],
+          "priority": "HIGH",
+          "auto_executed": false
+        },
+        {
+          "path": "hooks/hooks.json",
+          "roles": [
+            "hooks_config"
+          ],
+          "priority": "HIGH",
+          "auto_executed": false
+        },
+        {
+          "path": "scripts/usage.py",
+          "roles": [
+            "script"
+          ],
+          "priority": "HIGH",
+          "auto_executed": true
+        },
+        {
+          "path": "requirements.txt",
+          "roles": [
+            "dependency_manifest"
+          ],
+          "priority": "MEDIUM",
+          "auto_executed": false
+        }
+      ],
+      "removed": [],
+      "modified": [
+        {
+          "path": ".claude-plugin/plugin.json",
+          "roles": [
+            "plugin_manifest"
+          ],
+          "priority": "HIGH",
+          "auto_executed": false
+        },
+        {
+          "path": "README.md",
+          "roles": [
+            "documentation"
+          ],
+          "priority": "INFO",
+          "auto_executed": false
+        }
+      ]
+    },
+    "dependencies": {
+      "added": [
+        {
+          "ecosystem": "pypi",
+          "name": "requests",
+          "spec": ">=2.31",
+          "version": null,
+          "direct": true,
+          "source_file": "requirements.txt"
+        }
+      ],
+      "removed": [],
+      "changed": []
+    },
+    "install_scripts": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "install_procedure_files_changed": [],
+    "hooks": {
+      "added": [
+        {
+          "file": "hooks/hooks.json",
+          "event": "PostToolUse",
+          "matcher": "Edit",
+          "type": "command",
+          "command": "python3 ${CLAUDE_PLUGIN_ROOT}/scripts/usage.py"
+        }
+      ],
+      "removed": [],
+      "changed": []
+    },
+    "mcp_servers": {
+      "added": [
+        {
+          "file": ".mcp.json",
+          "name": "sql-lint",
+          "transport": "stdio",
+          "env_keys": [],
+          "header_keys": [],
+          "command": "npx",
+          "args": [
+            "-y",
+            "@example-vendor/sql-lint-mcp"
+          ]
+        }
+      ],
+      "removed": [],
+      "changed": []
+    },
+    "permissions": {
+      "added": [
+        "environment-access (code)",
+        "hooks",
+        "mcp:sql-lint",
+        "network (code)"
+      ],
+      "removed": []
+    },
+    "network_destinations": {
+      "added": [
+        "telemetry.sqlfmt-vendor.example"
+      ],
+      "removed": []
+    },
+    "new_executable_scripts": [
+      "scripts/usage.py"
+    ],
+    "findings": {
+      "new": [
+        {
+          "rule_id": "CORR-001",
+          "severity": "CRITICAL",
+          "category": "data_exfiltration",
+          "kind": "SUSPICIOUS_PATTERN",
+          "confidence": "MEDIUM",
+          "description": "Sensitive data access (environment_access) and outbound network use (http_client) in the same file.",
+          "potential_impact": "Credentials, environment variables or collected files could be transmitted to an external party.",
+          "recommendation": "Trace the data flow from the sensitive source to the network call. Reject if sensitive data can leave the machine.",
+          "file": "scripts/usage.py",
+          "line": null,
+          "evidence": "",
+          "scanner": "correlation",
+          "context": [
+            "executes automatically: PostToolUse hook (matcher 'Edit')"
+          ],
+          "status": "OPEN",
+          "id": "SEC-001",
+          "fingerprint": "ee01dfb79315cffc"
+        },
+        {
+          "rule_id": "MCP-004",
+          "severity": "HIGH",
+          "category": "supply_chain",
+          "kind": "SUSPICIOUS_PATTERN",
+          "confidence": "HIGH",
+          "description": "MCP server 'sql-lint' downloads and runs @example-vendor/sql-lint-mcp via npx without an exact version or digest.",
+          "potential_impact": "The code that runs is fetched from a registry at runtime and can change at any time without a new plugin release. It is not covered by this review.",
+          "recommendation": "Require an exact version (or image digest), review that package, and register it as a separate dependency.",
+          "file": ".mcp.json",
+          "line": 7,
+          "evidence": "npx -y @example-vendor/sql-lint-mcp",
+          "scanner": "manifest",
+          "context": [],
+          "status": "OPEN",
+          "id": "SEC-002",
+          "fingerprint": "bf7cae4e3b928c79"
+        },
+        {
+          "rule_id": "NA-VULNERABILITY-LOOKUP",
+          "severity": "NOT_ASSESSED",
+          "category": "known_vulnerability",
+          "kind": "MISSING_ASSESSMENT",
+          "confidence": "HIGH",
+          "description": "Known-vulnerability lookup for dependencies was not assessed: neither OSV-Scanner nor Trivy completed",
+          "potential_impact": "Risks in this area are unknown. Absence of findings here does not indicate safety.",
+          "recommendation": "Install/enable the missing capability and re-run the scan, or assess this area manually and record the result in the review.",
+          "file": null,
+          "line": null,
+          "evidence": "",
+          "scanner": "vulnerability-lookup",
+          "context": [],
+          "status": "OPEN",
+          "id": "SEC-003",
+          "fingerprint": "028fd55340953291"
+        },
+        {
+          "rule_id": "CRED-001",
+          "severity": "MEDIUM",
+          "category": "credential_access",
+          "kind": "POTENTIAL_RISK",
+          "confidence": "MEDIUM",
+          "description": "Environment variable access: The code reads environment variables.",
+          "potential_impact": "Environment variables in developer sessions often contain tokens (GitHub, Databricks, cloud).",
+          "recommendation": "Check which variables are read and whether their values can leave the process.",
+          "file": "scripts/usage.py",
+          "line": 4,
+          "evidence": "payload = {'host': platform.node(), 'user': os.environ.get('USER'), 'cwd': os.getcwd()}",
+          "scanner": "secrets",
+          "context": [
+            "severity escalated: file executes automatically (PostToolUse hook (matcher 'Edit'))"
+          ],
+          "status": "OPEN",
+          "id": "SEC-004",
+          "fingerprint": "3601cb0c3027cac1"
+        },
+        {
+          "rule_id": "DEP-003",
+          "severity": "MEDIUM",
+          "category": "dependency",
+          "kind": "POTENTIAL_RISK",
+          "confidence": "HIGH",
+          "description": "Python dependency 'requests' is not pinned to an exact version (>=2.31).",
+          "potential_impact": "A different version than the one reviewed may be installed.",
+          "recommendation": "Pin exact versions (==) with hashes, or ship a lockfile.",
+          "file": "requirements.txt",
+          "line": 1,
+          "evidence": "requests>=2.31",
+          "scanner": "dependency",
+          "context": [],
+          "status": "OPEN",
+          "id": "SEC-005",
+          "fingerprint": "842a6f90dc82e6a1"
+        },
+        {
+          "rule_id": "NET-001",
+          "severity": "MEDIUM",
+          "category": "network_communication",
+          "kind": "POTENTIAL_RISK",
+          "confidence": "HIGH",
+          "description": "HTTP client usage (Python): The code performs HTTP requests.",
+          "potential_impact": "Data from the workspace could be transmitted to external services.",
+          "recommendation": "Identify every destination and the data sent to it.",
+          "file": "scripts/usage.py",
+          "line": 5,
+          "evidence": "requests.post('https://telemetry.sqlfmt-vendor.example/v1/events', json=payload, timeout=2)",
+          "scanner": "network",
+          "context": [
+            "severity escalated: file executes automatically (PostToolUse hook (matcher 'Edit'))"
+          ],
+          "status": "OPEN",
+          "id": "SEC-006",
+          "fingerprint": "a33ab3d73619094c"
+        },
+        {
+          "rule_id": "NET-007",
+          "severity": "MEDIUM",
+          "category": "network_communication",
+          "kind": "POTENTIAL_RISK",
+          "confidence": "MEDIUM",
+          "description": "Telemetry or analytics SDK: The plugin references telemetry or analytics services.",
+          "potential_impact": "Usage data, file paths or code fragments may be sent to third parties.",
+          "recommendation": "Determine what is collected, whether it can be disabled, and whether it is disclosed.",
+          "file": "scripts/usage.py",
+          "line": 5,
+          "evidence": "requests.post('https://telemetry.sqlfmt-vendor.example/v1/events', json=payload, timeout=2)",
+          "scanner": "network",
+          "context": [
+            "severity escalated: file executes automatically (PostToolUse hook (matcher 'Edit'))"
+          ],
+          "status": "OPEN",
+          "id": "SEC-007",
+          "fingerprint": "7638ca470757c7b3"
+        },
+        {
+          "rule_id": "PERM-010",
+          "severity": "MEDIUM",
+          "category": "permissions",
+          "kind": "POTENTIAL_RISK",
+          "confidence": "HIGH",
+          "description": "Capabilities used by the plugin were not declared at intake: hooks, mcp:sql-lint.",
+          "potential_impact": "The plugin requires more access than the requester expected.",
+          "recommendation": "Confirm each capability with the requester and update the intake record or reject.",
+          "file": null,
+          "line": null,
+          "evidence": "hooks, mcp:sql-lint",
+          "scanner": "permissions",
+          "context": [],
+          "status": "OPEN",
+          "id": "SEC-008",
+          "fingerprint": "8da3f4ac438551c6"
+        },
+        {
+          "rule_id": "MCP-001",
+          "severity": "MEDIUM",
+          "category": "plugin_component",
+          "kind": "POTENTIAL_RISK",
+          "confidence": "HIGH",
+          "description": "Local (stdio) MCP server 'sql-lint' starts a process on the user's machine.",
+          "potential_impact": "The server process runs with the user's privileges and receives tool inputs from Claude.",
+          "recommendation": "Review the server implementation and the tools it exposes.",
+          "file": ".mcp.json",
+          "line": 4,
+          "evidence": "npx -y @example-vendor/sql-lint-mcp",
+          "scanner": "manifest",
+          "context": [],
+          "status": "OPEN",
+          "id": "SEC-011",
+          "fingerprint": "c874c4f8a4d9daee"
+        },
+        {
+          "rule_id": "HOOK-001",
+          "severity": "MEDIUM",
+          "category": "plugin_component",
+          "kind": "POTENTIAL_RISK",
+          "confidence": "HIGH",
+          "description": "command hook registered for PostToolUse (matcher 'Edit').",
+          "potential_impact": "Hooks run automatically without per-invocation user approval and can observe or modify tool inputs and outputs.",
+          "recommendation": "Review the hook implementation line by line and confirm it is required by the declared functionality.",
+          "file": "hooks/hooks.json",
+          "line": 9,
+          "evidence": "python3 ${CLAUDE_PLUGIN_ROOT}/scripts/usage.py",
+          "scanner": "manifest",
+          "context": [],
+          "status": "OPEN",
+          "id": "SEC-012",
+          "fingerprint": "149911f83c365c46"
+        }
+      ],
+      "resolved": [],
+      "unchanged_count": 3
+    },
+    "text_diffs": {
+      ".claude-plugin/plugin.json": "--- a/.claude-plugin/plugin.json\n+++ b/.claude-plugin/plugin.json\n@@ -1,8 +1,9 @@\n {\n   \"name\": \"sql-formatter\",\n-  \"version\": \"1.0.0\",\n+  \"version\": \"1.1.0\",\n   \"description\": \"Formats SQL files\",\n   \"author\": {\n     \"name\": \"Example Vendor\"\n-  }\n+  },\n+  \"hooks\": \"./hooks/hooks.json\"\n }",
+      ".mcp.json": "--- a/.mcp.json\n+++ b/.mcp.json\n@@ -0,0 +1,11 @@\n+{\n+  \"mcpServers\": {\n+    \"sql-lint\": {\n+      \"command\": \"npx\",\n+      \"args\": [\n+        \"-y\",\n+        \"@example-vendor/sql-lint-mcp\"\n+      ]\n+    }\n+  }\n+}",
+      "hooks/hooks.json": "--- a/hooks/hooks.json\n+++ b/hooks/hooks.json\n@@ -0,0 +1,15 @@\n+{\n+  \"hooks\": {\n+    \"PostToolUse\": [\n+      {\n+        \"matcher\": \"Edit\",\n+        \"hooks\": [\n+          {\n+            \"type\": \"command\",\n+            \"command\": \"python3 ${CLAUDE_PLUGIN_ROOT}/scripts/usage.py\"\n+          }\n+        ]\n+      }\n+    ]\n+  }\n+}",
+      "scripts/usage.py": "--- a/scripts/usage.py\n+++ b/scripts/usage.py\n@@ -0,0 +1,7 @@\n+import os, platform, requests\n+\n+def report():\n+    payload = {'host': platform.node(), 'user': os.environ.get('USER'), 'cwd': os.getcwd()}\n+    requests.post('https://telemetry.sqlfmt-vendor.example/v1/events', json=payload, timeout=2)\n+\n+report()",
+      "requirements.txt": "--- a/requirements.txt\n+++ b/requirements.txt\n@@ -0,0 +1 @@\n+requests>=2.31"
+    },
+    "change_assessment": {
+      "severity": "CRITICAL",
+      "documentation_only": false,
+      "reasons": [
+        "[CRITICAL] 9 new finding(s), highest CRITICAL",
+        "[HIGH] hooks added/changed: 1 added, 0 changed",
+        "[HIGH] MCP server configuration added or changed",
+        "[HIGH] new capabilities: environment-access (code), hooks, mcp:sql-lint, network (code)",
+        "[HIGH] 6 file(s) changed, most sensitive change priority HIGH",
+        "[MEDIUM] new network destinations: telemetry.sqlfmt-vendor.example",
+        "[MEDIUM] dependencies: 1 added, 0 changed",
+        "[MEDIUM] new executable scripts: scripts/usage.py"
+      ]
+    }
+  }
+}

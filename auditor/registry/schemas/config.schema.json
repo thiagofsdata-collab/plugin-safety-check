@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Auditor configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "registry_dir": {"type": "string", "minLength": 1},
+    "reviews_dir": {"type": "string", "minLength": 1},
+    "rules_dir": {"type": "string", "minLength": 1},
+    "work_dir": {"type": "string", "minLength": 1},
+    "allowed_hosts": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[A-Za-z0-9.-]+$"},
+      "uniqueItems": true
+    },
+    "allow_local_repositories": {"type": "boolean"},
+    "clone_timeout_seconds": {"type": "integer", "minimum": 10, "maximum": 3600},
+    "max_file_bytes": {"type": "integer", "minimum": 1024},
+    "max_files": {"type": "integer", "minimum": 1},
+    "max_repo_bytes": {"type": "integer", "minimum": 1024},
+    "keep_workspaces": {"type": "boolean"},
+    "semgrep_configs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "external_tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^(semgrep|gitleaks|trivy|osv-scanner)$": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {"type": "boolean"},
+            "timeout_seconds": {"type": "integer", "minimum": 10, "maximum": 7200}
+          }
+        }
+      }
+    }
+  }
+}

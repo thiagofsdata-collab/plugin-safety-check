@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "report_type": "initial_assessment",
+  "generated_at": "2026-12-02T02:59:13+00:00",
+  "auditor_version": "0.1.0",
+  "plugin": {
+    "name": "sql-formatter",
+    "source": "C:/Users/Thiago/projetos/plugin-safety-check/examples/upstream/sql-formatter",
+    "publisher": "Example Vendor",
+    "expected_functionality": "Formats SQL files on request using sqlfmt",
+    "requested_permissions": [
+      "Bash(sqlfmt:*)",
+      "Edit",
+      "Read"
+    ],
+    "marketplace": ""
+  },
+  "target": {
+    "requested_version": "1.0.0",
+    "resolved_ref": null,
+    "commit": "78f9bfb13258ab02ef299e6e597e28cb254ee49c",
+    "commit_metadata": {
+      "commit": "78f9bfb13258ab02ef299e6e597e28cb254ee49c",
+      "committed_at": "2026-12-01T23:59:11-03:00",
+      "author": "Example Vendor",
+      "subject": "Release 1.0.0"
+    }
+  },
+  "inventory": {
+    "file_count": 4,
+    "total_bytes": 486,
+    "truncated": false,
+    "detected_types": [
+      "claude_code_plugin",
+      "skill"
+    ],
+    "components": {
+      "command": [
+        "commands/format.md"
+      ],
+      "documentation": [
+        "README.md"
+      ],
+      "plugin_manifest": [
+        ".claude-plugin/plugin.json"
+      ],
+      "skill": [
+        "skills/format-sql/SKILL.md"
+      ]
+    },
+    "files": [
+      {
+        "path": ".claude-plugin/plugin.json",
+        "size": 138,
+        "sha256": "62529ad65f355a2a2c654fcfef229b073dcf37886db392244fee1e02d7060cbb",
+        "mode": "100644",
+        "roles": [
+          "plugin_manifest"
+        ],
+        "text_class": "config",
+        "is_binary": false,
+        "symlink_target": null
+      },
+      {
+        "path": "README.md",
+        "size": 56,
+        "sha256": "caf166448d92262408fe502bca7bb82a7c972de1463cf04383c75e7be6b95396",
+        "mode": "100644",
+        "roles": [
+          "documentation"
+        ],
+        "text_class": "markdown",
+        "is_binary": false,
+        "symlink_target": null
+      },
+      {
+        "path": "commands/format.md",
+        "size": 94,
+        "sha256": "a5ffbf4d9753ae4e853dcb67fb79dee4d72cf0854d42840de82f84d98e1c5da0",
+        "mode": "100644",
+        "roles": [
+          "command"
+        ],
+        "text_class": "markdown",
+        "is_binary": false,
+        "symlink_target": null
+      },
+      {
+        "path": "skills/format-sql/SKILL.md",
+        "size": 198,
+        "sha256": "9208e8f418821b726722d5598e6783dd77350aa1fe259f434c91f1cd6a02699a",
+        "mode": "100644",
+        "roles": [
+          "skill"
+        ],
+        "text_class": "markdown",
+        "is_binary": false,
+        "symlink_target": null
+      }
+    ]
+  },
+  "scanners": [
+    {
+      "scanner": "manifest",
+      "status": "COMPLETED",
+      "mandatory": true,
+      "message": "",
+      "tool_version": null,
+      "finding_count": 0
+    },
+    {
+      "scanner": "script",
+      "status": "COMPLETED",
+      "mandatory": true,
+      "message": "",
+      "tool_version": null,
+      "finding_count": 0
+    },
+    {
+      "scanner": "secrets",
+      "status": "COMPLETED",
+      "mandatory": true,
+      "message": "",
+      "tool_version": null,
+      "finding_count": 0
+    },
+    {
+      "scanner": "network",
+      "status": "COMPLETED",
+      "mandatory": true,
+      "message": "",
+      "tool_version": null,
+      "finding_count": 0
+    },
+    {
+      "scanner": "dependency",
+      "status": "COMPLETED",
+      "mandatory": true,
+      "message": "",
+      "tool_version": null,
+      "finding_count": 0
+    },
+    {
+      "scanner": "permissions",
+      "status": "COMPLETED",
+      "mandatory": true,
+      "message": "",
+      "tool_version": null,
+      "finding_count": 3
+    },
+    {
+      "scanner": "semgrep",
+      "status": "UNAVAILABLE",
+      "mandatory": false,
+      "message": "semgrep not found on PATH",
+      "tool_version": null,
+      "finding_count": 0
+    },
+    {
+      "scanner": "gitleaks",
+      "status": "UNAVAILABLE",
+      "mandatory": false,
+      "message": "gitleaks not found on PATH",
+      "tool_version": null,
+      "finding_count": 0
+    },
+    {
+      "scanner": "trivy",
+      "status": "UNAVAILABLE",
+      "mandatory": false,
+      "message": "trivy not found on PATH",
+      "tool_version": null,
+      "finding_count": 0
+    },
+    {
+      "scanner": "osv-scanner",
+      "status": "UNAVAILABLE",
+      "mandatory": false,
+      "message": "osv-scanner not found on PATH",
+      "tool_version": null,
+      "finding_count": 0
+    }
+  ],
+  "findings": [
+    {
+      "rule_id": "PERM-002",
+      "severity": "MEDIUM",
+      "category": "permissions",
+      "kind": "POTENTIAL_RISK",
+      "confidence": "HIGH",
+      "description": "Unrestricted file write (Edit) granted in command 'format'.",
+      "potential_impact": "Files anywhere in the workspace can be modified, including CI configuration and settings.",
+      "recommendation": "Prefer path-scoped write permissions.",
+      "file": "commands/format.md",
+      "line": 3,
+      "evidence": "Edit",
+      "scanner": "permissions",
+      "context": [],
+      "status": "OPEN",
+      "id": "SEC-001",
+      "fingerprint": "fe91324a0163803d"
+    },
+    {
+      "rule_id": "PERM-002",
+      "severity": "MEDIUM",
+      "category": "permissions",
+      "kind": "POTENTIAL_RISK",
+      "confidence": "HIGH",
+      "description": "Unrestricted file write (Edit) granted in skill 'format-sql'.",
+      "potential_impact": "Files anywhere in the workspace can be modified, including CI configuration and settings.",
+      "recommendation": "Prefer path-scoped write permissions.",
+      "file": "skills/format-sql/SKILL.md",
+      "line": 4,
+      "evidence": "Edit",
+      "scanner": "permissions",
+      "context": [],
+      "status": "OPEN",
+      "id": "SEC-002",
+      "fingerprint": "8227e467311b631b"
+    },
+    {
+      "rule_id": "PERM-006",
+      "severity": "LOW",
+      "category": "permissions",
+      "kind": "POTENTIAL_RISK",
+      "confidence": "HIGH",
+      "description": "Scoped shell permission Bash(sqlfmt:*) granted in skill 'format-sql'.",
+      "potential_impact": "The listed command prefix can run without further confirmation.",
+      "recommendation": "Confirm the scope cannot be abused (e.g. interpreters or 'curl' prefixes).",
+      "file": "skills/format-sql/SKILL.md",
+      "line": 4,
+      "evidence": "Bash(sqlfmt:*)",
+      "scanner": "permissions",
+      "context": [],
+      "status": "OPEN",
+      "id": "SEC-003",
+      "fingerprint": "5d353c8a0197da86"
+    }
+  ],
+  "facts": {
+    "manifest": {
+      "manifest": {
+        "name": "sql-formatter",
+        "version": "1.0.0",
+        "description": "Formats SQL files",
+        "author": {
+          "name": "Example Vendor"
+        }
+      },
+      "hooks": [],
+      "mcp_servers": [],
+      "skills": [
+        {
+          "path": "skills/format-sql/SKILL.md",
+          "name": "format-sql",
+          "description": "Format SQL files in the workspace",
+          "tools": [
+            "Bash(sqlfmt:*)",
+            "Edit",
+            "Read"
+          ],
+          "model": null
+        }
+      ],
+      "agents": [],
+      "commands": [
+        {
+          "path": "commands/format.md",
+          "name": "format",
+          "description": "Format the current SQL file",
+          "tools": [
+            "Edit",
+            "Read"
+          ],
+          "model": null
+        }
+      ],
+      "marketplace_plugins": [],
+      "settings": [],
+      "symlinks": [],
+      "submodules": [],
+      "custom_component_paths": []
+    },
+    "script": {
+      "auto_executed_files": {},
+      "executable_scripts": []
+    },
+    "network": {
+      "network_destinations": {}
+    },
+    "dependency": {
+      "dependencies": [],
+      "install_scripts": [],
+      "dependency_files": []
+    },
+    "permissions": {
+      "capabilities": [
+        "Bash",
+        "Edit",
+        "Read"
+      ],
+      "requested": [
+        "Bash(sqlfmt:*)",
+        "Edit",
+        "Read"
+      ],
+      "undeclared": [],
+      "component_tools": [
+        {
+          "component": "skill",
+          "path": "skills/format-sql/SKILL.md",
+          "tools": [
+            "Bash(sqlfmt:*)",
+            "Edit",
+            "Read"
+          ]
+        },
+        {
+          "component": "command",
+          "path": "commands/format.md",
+          "tools": [
+            "Edit",
+            "Read"
+          ]
+        }
+      ],
+      "settings_permissions": []
+    }
+  },
+  "coverage_gaps": [],
+  "risk": {
+    "overall_severity": "MEDIUM",
+    "completeness": "COMPLETE",
+    "counts_by_severity": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 2,
+      "LOW": 1,
+      "INFO": 0,
+      "NOT_ASSESSED": 0
+    },
+    "counts_by_kind": {
+      "CONFIRMED_VULNERABILITY": 0,
+      "SUSPICIOUS_PATTERN": 0,
+      "POTENTIAL_RISK": 3,
+      "INFORMATIONAL": 0,
+      "MISSING_ASSESSMENT": 0
+    },
+    "blocking_reasons": [],
+    "automated_recommendation": "HUMAN_REVIEW_REQUIRED",
+    "allowed_decisions": {
+      "REJECTED": "allowed",
+      "CONDITIONALLY_APPROVED": "allowed with --conditions",
+      "APPROVED": "allowed"
+    },
+    "methodology": "Overall severity = highest finding severity (no numeric scoring). Context rules: +1 level for files executed automatically by hooks/MCP servers/declared commands, -1 level for test/doc/example paths; correlation rule CORR-001: sensitive-data access plus outbound network in one file is HIGH (CRITICAL if auto-executed). Completeness is INCOMPLETE if a mandatory scanner failed, PARTIAL if any area was not assessed, otherwise COMPLETE. Automated output is advisory; approval is always a human decision.",
+    "disclaimer": "Absence of findings does not mean the plugin is safe. Static analysis cannot prove the absence of malicious behaviour."
+  },
+  "rules": {
+    "dangerous_commands.yaml": "99a1fc4249cc5f69572898043f73ac95a34cd9ca876d597506949963d3a20e5a",
+    "network_patterns.yaml": "568f0f0cf776a0cceec56b4de66170f5e3f3c115f63178bfca033c33dad603da",
+    "secret_patterns.yaml": "1fb62d76982468d09aa6fd1bc8b52bad9721569b13ce604676ab78cbd8bd95a9",
+    "sensitive_paths.yaml": "f1677530861011046c89facfade30053d6cc58107a1b2cd5a23182e99dbc5553",
+    "suspicious_patterns.yaml": "173ec987c6ed10dd099bdfafa37306e15b177f28ad31b31578e9da2bd2c4498c"
+  },
+  "human_approval": {
+    "status": "NOT_APPROVED",
+    "note": "This is an automated assessment. Approval requires a recorded human decision (auditor decide)."
+  }
+}

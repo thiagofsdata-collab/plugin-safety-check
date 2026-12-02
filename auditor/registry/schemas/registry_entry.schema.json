@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plugin registry entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "plugin", "status", "policy", "monitoring", "history"],
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"},
+    "timestamp": {"type": "string", "minLength": 10},
+    "status": {"enum": ["PENDING_REVIEW", "UNDER_REVIEW", "APPROVED", "CONDITIONALLY_APPROVED", "REJECTED", "UPDATE_PENDING", "SUSPENDED", "DEPRECATED"]},
+    "version_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "commit"],
+      "properties": {
+        "version": {"type": "string", "minLength": 1},
+        "resolved_ref": {"type": "string"},
+        "commit": {"$ref": "#/$defs/sha"},
+        "detected_at": {"$ref": "#/$defs/timestamp"},
+        "source": {"enum": ["intake", "monitor", "review-update"]}
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {"const": 1},
+    "plugin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "source", "publisher", "expected_functionality"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[a-z0-9](?:[a-z0-9._-]{0,62}[a-z0-9])?$"},
+        "source": {"type": "string", "minLength": 1},
+        "publisher": {"type": "string", "minLength": 1},
+        "expected_functionality": {"type": "string", "minLength": 1},
+        "requested_permissions": {"type": "array", "items": {"type": "string"}},
+        "marketplace": {"type": "string"}
+      }
+    },
+    "candidate": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/version_ref"}]},
+    "assessment": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reviewed_version", "reviewed_commit", "reviewed_at", "report_path", "overall_severity", "completeness"],
+          "properties": {
+            "report_type": {"enum": ["initial_assessment", "update_review"]},
+            "reviewed_version": {"type": "string"},
+            "reviewed_commit": {"$ref": "#/$defs/sha"},
+            "reviewed_at": {"$ref": "#/$defs/timestamp"},
+            "report_path": {"type": "string"},
+            "overall_severity": {"type": "string"},
+            "completeness": {"enum": ["COMPLETE", "PARTIAL", "INCOMPLETE"]},
+            "critical_count": {"type": "integer", "minimum": 0}
+          }
+        }
+      ]
+    },
+    "approval": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["decision", "version", "commit", "decided_by", "decided_at", "justification", "report_path"],
+          "properties": {
+            "decision": {"enum": ["APPROVED", "CONDITIONALLY_APPROVED"]},
+            "version": {"type": "string"},
+            "commit": {"$ref": "#/$defs/sha"},
+            "decided_by": {"type": "string", "minLength": 1},
+            "decided_at": {"$ref": "#/$defs/timestamp"},
+            "justification": {"type": "string", "minLength": 1},
+            "conditions": {"type": "string"},
+            "security_exception": {"type": "string"},
+            "report_path": {"type": "string"}
+          }
+        }
+      ]
+    },
+    "installation": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["installed_version", "installed_commit", "recorded_at", "recorded_by"],
+          "properties": {
+            "installed_version": {"type": "string"},
+            "installed_commit": {"$ref": "#/$defs/sha"},
+            "recorded_at": {"$ref": "#/$defs/timestamp"},
+            "recorded_by": {"type": "string", "minLength": 1},
+            "note": {"type": "string"}
+          }
+        }
+      ]
+    },
+    "rejected_commits": {"type": "array", "items": {"$ref": "#/$defs/sha"}, "uniqueItems": true},
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["automatic_install", "automatic_update", "require_human_approval"],
+      "properties": {
+        "automatic_install": {"const": false},
+        "automatic_update": {"const": false},
+        "require_human_approval": {"const": true}
+      }
+    },
+    "monitoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "check_releases", "check_repository_changes", "check_dependencies"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "check_releases": {"type": "boolean"},
+        "check_repository_changes": {"type": "boolean"},
+        "check_dependencies": {"type": "boolean"},
+        "track_branch": {"type": ["string", "null"]},
+        "last_checked_at": {"type": ["string", "null"]}
+      }
+    },
+    "status": {"$ref": "#/$defs/status"},
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at", "event", "actor"],
+        "properties": {
+          "at": {"$ref": "#/$defs/timestamp"},
+          "event": {"type": "string"},
+          "actor": {"type": "string"},
+          "from_status": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/status"}]},
+          "to_status": {"$ref": "#/$defs/status"},
+          "commit": {"type": ["string", "null"]},
+          "note": {"type": "string"}
+        }
+      }
+    }
+  }
+}

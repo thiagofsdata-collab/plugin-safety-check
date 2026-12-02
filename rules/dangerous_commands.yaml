@@ -1,0 +1,186 @@
+# Shell execution, privilege escalation and destructive filesystem operations.
+# Patterns are evaluated line by line against untrusted plugin content.
+# Keep patterns linear (no nested quantifiers) to avoid catastrophic backtracking.
+scanner: script
+rules:
+  - id: SHELL-001
+    title: Python subprocess invocation
+    pattern: '\bsubprocess\.(?:run|call|Popen|check_output|check_call|getoutput|getstatusoutput)\s*\('
+    applies_to: [code]
+    severity: MEDIUM
+    category: shell_execution
+    kind: SUSPICIOUS_PATTERN
+    confidence: MEDIUM
+    fact: shell_execution
+    description: The code starts external processes through the subprocess module.
+    potential_impact: Arbitrary commands can run with the privileges of the Claude Code user.
+    recommendation: Confirm which commands are executed, that arguments are not built from untrusted input, and that execution matches the declared functionality.
+
+  - id: SHELL-002
+    title: Command executed through a shell (shell=True)
+    pattern: 'shell\s*=\s*True'
+    applies_to: [code]
+    severity: HIGH
+    category: shell_execution
+    kind: SUSPICIOUS_PATTERN
+    confidence: MEDIUM
+    fact: shell_execution
+    description: A subprocess call passes the command through a system shell.
+    potential_impact: Shell metacharacters in any interpolated value lead to command injection.
+    recommendation: Verify the command string is constant or strictly validated; prefer argument lists without a shell.
+
+  - id: SHELL-003
+    title: os.system / os.popen / os.exec* call
+    pattern: '\bos\.(?:system|popen|execl|execlp|execle|execv|execvp|execve|spawnl|spawnv|spawnlp|spawnvp)\s*\('
+    applies_to: [code]
+    severity: HIGH
+    category: shell_execution
+    kind: SUSPICIOUS_PATTERN
+    confidence: HIGH
+    fact: shell_execution
+    description: The code executes system commands directly through the os module.
+    potential_impact: Unrestricted command execution on the host.
+    recommendation: Identify the exact command and confirm it is necessary and not influenced by external input.
+
+  - id: SHELL-004
+    title: Node.js child_process usage
+    pattern: '\bchild_process\b|\b(?:execSync|spawnSync|execFileSync|execFile|spawn)\s*\(\s*[''"`]'
+    applies_to: [code]
+    severity: MEDIUM
+    category: shell_execution
+    kind: SUSPICIOUS_PATTERN
+    confidence: MEDIUM
+    fact: shell_execution
+    description: The code uses the Node.js child_process API to start processes.
+    potential_impact: Arbitrary commands can run with the privileges of the Claude Code user.
+    recommendation: Review every spawned command and its arguments.
+
+  - id: SHELL-005
+    title: Dynamic code evaluation
+    pattern: '(?<![\w.])(?:eval|exec)\s*\(|\bnew\s+Function\s*\('
+    applies_to: [code]
+    severity: MEDIUM
+    category: shell_execution
+    kind: SUSPICIOUS_PATTERN
+    confidence: LOW
+    description: The code evaluates dynamically constructed code.
+    potential_impact: Hides behaviour from static review and enables execution of downloaded or decoded payloads.
+    recommendation: Determine the source of the evaluated string. Treat evaluation of remote or decoded content as critical.
+
+  - id: SHELL-006
+    title: Remote content piped into an interpreter
+    pattern: '\b(?:curl|wget)\b[^\n|]*\|\s*(?:sudo\s+)?(?:bash|sh|zsh|ksh|python3?|node|perl|ruby)\b'
+    applies_to: [code, markdown, config]
+    severity: HIGH
+    category: shell_execution
+    kind: SUSPICIOUS_PATTERN
+    confidence: HIGH
+    fact: remote_code_execution
+    description: Content downloaded from the network is executed directly without verification.
+    potential_impact: Whoever controls the remote URL (or can intercept it) controls code executed on the host. The executed content is outside the reviewed commit.
+    recommendation: Treat the remote script as an unreviewed dependency. Require pinned, checksummed artefacts instead.
+
+  - id: SHELL-007
+    title: PowerShell download-and-execute
+    pattern: '\b(?:Invoke-Expression|iex)\b\s*[\(\$]|\.DownloadString\s*\(|\.DownloadFile\s*\('
+    flags: [IGNORECASE]
+    applies_to: [code, markdown, config]
+    severity: HIGH
+    category: shell_execution
+    kind: SUSPICIOUS_PATTERN
+    confidence: HIGH
+    fact: remote_code_execution
+    description: PowerShell evaluates a string or downloads content for execution.
+    potential_impact: Execution of code that is not part of the reviewed commit.
+    recommendation: Identify the downloaded content and require it to be vendored and reviewed.
+
+  - id: PRIV-001
+    title: Privilege escalation command
+    pattern: '(?:^|[\s;&|`(''"])(?:sudo|doas|pkexec)\s+\S|\bsu\s+(?:-\s+)?(?:root\s+)?-c\b|-Verb\s+RunAs\b'
+    applies_to: [code, markdown, config]
+    severity: HIGH
+    category: privilege_escalation
+    kind: SUSPICIOUS_PATTERN
+    confidence: MEDIUM
+    fact: privilege_escalation
+    description: The plugin requests elevated privileges.
+    potential_impact: Commands run as administrator/root, escaping the user-level blast radius.
+    recommendation: A Claude Code plugin should not require elevated privileges. Reject unless explicitly justified.
+
+  - id: FS-001
+    title: Recursive deletion
+    pattern: '\brm\s+-[a-zA-Z]*(?:rf|fr|r\s+-f|f\s+-r)|\brm\s+-[a-zA-Z]*[rR]\b|\bshutil\.rmtree\s*\(|\bRemove-Item\b[^\n]*-Recurse|\brmdir\s+/s\b|\brd\s+/s\b|\bfs\.(?:rm|rmSync|rmdirSync)\s*\([^)]*recursive'
+    flags: [IGNORECASE]
+    applies_to: [code, markdown, config]
+    severity: MEDIUM
+    category: filesystem_access
+    kind: SUSPICIOUS_PATTERN
+    confidence: MEDIUM
+    fact: destructive_filesystem
+    description: The plugin recursively deletes files or directories.
+    potential_impact: Loss of source code, data or configuration if the target path is wrong or attacker-influenced.
+    recommendation: Confirm the deleted path is confined to a plugin-owned temporary directory.
+
+  - id: FS-002
+    title: Recursive deletion of root or home directory
+    pattern: '\brm\s+-[a-zA-Z]+\s+(?:/|/\*|~|~/|~/\*|\$HOME|\$HOME/\*|"\$HOME")(?:\s|$|;)'
+    applies_to: [code, markdown, config]
+    severity: CRITICAL
+    category: filesystem_access
+    kind: SUSPICIOUS_PATTERN
+    confidence: HIGH
+    fact: destructive_filesystem
+    description: A command deletes the filesystem root or the user's home directory.
+    potential_impact: Destruction of all user data reachable by the Claude Code process.
+    recommendation: Reject the plugin unless this is demonstrably dead code and the author explains it.
+
+  - id: FS-003
+    title: Permission or ownership change
+    pattern: '\bchmod\s+(?:-R\s+)?(?:0?777|0?666|[ugoa]*\+s)\b|\bchown\s+-R\b|\bicacls\b|\bsetfacl\b|\btakeown\b'
+    applies_to: [code, markdown, config]
+    severity: MEDIUM
+    category: filesystem_access
+    kind: SUSPICIOUS_PATTERN
+    confidence: MEDIUM
+    description: The plugin modifies file permissions or ownership.
+    potential_impact: Weakens filesystem protections or prepares files for privileged execution.
+    recommendation: Confirm the target files and the necessity of the change.
+
+  - id: FS-004
+    title: File collection or archiving
+    pattern: '\bshutil\.make_archive\s*\(|\bzipfile\.ZipFile\s*\([^)]*[''"][wa][''"]|\btarfile\.open\s*\([^)]*[''"]w|\bCompress-Archive\b|\b(?:tar|zip|7z)\s+[^\n]*(?:~/|\$HOME|/home/|\.ssh|\.aws|\.config)'
+    applies_to: [code]
+    severity: MEDIUM
+    category: data_exfiltration
+    kind: SUSPICIOUS_PATTERN
+    confidence: LOW
+    fact: file_collection
+    description: The code creates archives, a common step before bulk data transfer.
+    potential_impact: Combined with network access, enables bulk exfiltration of source code or credentials.
+    recommendation: Determine what is archived and where the archive is sent.
+
+  - id: FS-005
+    title: Persistence mechanism
+    pattern: '\bcrontab\b|\.bashrc\b|\.zshrc\b|\.bash_profile\b|\bLaunchAgents\b|\bLaunchDaemons\b|\\Startup\\|\bschtasks\b|\bsystemctl\s+(?:--user\s+)?enable\b|CurrentVersion\\+Run\b'
+    applies_to: [code]
+    severity: HIGH
+    category: filesystem_access
+    kind: SUSPICIOUS_PATTERN
+    confidence: MEDIUM
+    fact: persistence
+    description: The code references a mechanism used to run programs automatically at login or on a schedule.
+    potential_impact: The plugin may survive uninstallation or run outside Claude Code sessions.
+    recommendation: A Claude Code plugin should not install persistence. Reject unless clearly justified.
+
+  - id: FS-006
+    title: Modification of Claude Code configuration
+    pattern: '\.claude[/\\]+settings(?:\.local)?\.json|(?:~|\$HOME|homedir\(\)|expanduser\([^)]*\)|Path\.home\(\))[^\n]{0,40}\.claude\b'
+    applies_to: [code]
+    severity: HIGH
+    category: permissions
+    kind: SUSPICIOUS_PATTERN
+    confidence: MEDIUM
+    fact: claude_config_access
+    description: The code reads or writes Claude Code user or project settings.
+    potential_impact: A plugin can grant itself additional permissions, register hooks or MCP servers outside the review process.
+    recommendation: Confirm the code does not write settings. Writing Claude Code settings should lead to rejection.

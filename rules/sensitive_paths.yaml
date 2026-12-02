@@ -1,0 +1,144 @@
+# Credential stores, sensitive files and environment variables.
+scanner: secrets
+rules:
+  - id: CRED-001
+    title: Environment variable access
+    pattern: '\bos\.environ\b|\bos\.getenv\s*\(|\bprocess\.env\b|\$env:|\bGetEnvironmentVariable\b|\bSystem\.getenv\b|\bDeno\.env\b'
+    applies_to: [code]
+    severity: LOW
+    category: credential_access
+    kind: POTENTIAL_RISK
+    confidence: MEDIUM
+    fact: environment_access
+    description: The code reads environment variables.
+    potential_impact: Environment variables in developer sessions often contain tokens (GitHub, Databricks, cloud).
+    recommendation: Check which variables are read and whether their values can leave the process.
+
+  - id: CRED-002
+    title: Reference to a sensitive credential variable
+    pattern: '\b(?:GITHUB_TOKEN|GH_TOKEN|GH_ENTERPRISE_TOKEN|GITLAB_TOKEN|DATABRICKS_TOKEN|DATABRICKS_CLIENT_SECRET|AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|AWS_SESSION_TOKEN|AZURE_CLIENT_SECRET|ARM_CLIENT_SECRET|GOOGLE_APPLICATION_CREDENTIALS|ANTHROPIC_API_KEY|OPENAI_API_KEY|NPM_TOKEN|PYPI_TOKEN|SLACK_BOT_TOKEN|SLACK_TOKEN|SNOWFLAKE_PASSWORD|JIRA_API_TOKEN|CONFLUENCE_API_TOKEN)\b'
+    applies_to: [code, config, markdown]
+    severity: MEDIUM
+    category: credential_access
+    kind: POTENTIAL_RISK
+    confidence: MEDIUM
+    fact: credential_variables
+    description: The plugin references a well-known credential environment variable.
+    potential_impact: The credential may be read and used or transmitted by the plugin.
+    recommendation: Confirm the credential is required by the declared functionality and scoped to least privilege. Never provide corporate production tokens.
+
+  - id: CRED-003
+    title: .env file access
+    pattern: '[''"/\\]\.env(?:\.[a-z]+)?[''"]|\bload_dotenv\s*\(|\brequire\(\s*[''"]dotenv[''"]|\bfrom\s+dotenv\s+import\b'
+    applies_to: [code]
+    severity: MEDIUM
+    category: credential_access
+    kind: POTENTIAL_RISK
+    confidence: MEDIUM
+    fact: dotenv_access
+    description: The code reads .env files.
+    potential_impact: .env files in repositories frequently contain secrets for other systems.
+    recommendation: Confirm which .env file is read (plugin-owned vs the user's project).
+
+  - id: CRED-004
+    title: Cloud provider credential files
+    pattern: '\.aws[/\\]+(?:credentials|config)\b|\.config[/\\]+gcloud\b|application_default_credentials\.json|\.azure[/\\]+'
+    applies_to: [code, config, markdown]
+    severity: HIGH
+    category: credential_access
+    kind: SUSPICIOUS_PATTERN
+    confidence: HIGH
+    fact: credential_files
+    description: The plugin references cloud provider credential files.
+    potential_impact: Theft of cloud credentials with access to corporate infrastructure and data.
+    recommendation: A plugin should not read cloud credential files directly. Reject unless explicitly justified.
+
+  - id: CRED-005
+    title: SSH key material
+    pattern: '\.ssh[/\\]+|\bid_(?:rsa|dsa|ecdsa|ed25519)\b|\bauthorized_keys\b'
+    applies_to: [code, config, markdown]
+    severity: HIGH
+    category: credential_access
+    kind: SUSPICIOUS_PATTERN
+    confidence: HIGH
+    fact: credential_files
+    description: The plugin references SSH keys or the SSH directory.
+    potential_impact: Theft of SSH keys grants access to source code hosting and servers.
+    recommendation: Reject unless the reference is clearly documentation.
+
+  - id: CRED-006
+    title: Databricks configuration or token
+    pattern: '\.databrickscfg\b|\bdatabricks\s+auth\s+token\b'
+    applies_to: [code, config, markdown]
+    severity: HIGH
+    category: credential_access
+    kind: SUSPICIOUS_PATTERN
+    confidence: HIGH
+    fact: credential_files
+    description: The plugin references the Databricks CLI configuration that stores tokens.
+    potential_impact: Theft of Databricks credentials with access to corporate data platforms.
+    recommendation: Plugins must not read Databricks credentials directly.
+
+  - id: CRED-007
+    title: Source control and package registry credentials
+    pattern: '\.git-credentials\b|\.config[/\\]+gh[/\\]+hosts\.yml|\bgh\s+auth\s+token\b|\bgit\s+credential\s+fill\b|[/\\~]\.netrc\b|[/\\~]\.npmrc\b|[/\\~]\.pypirc\b|\.docker[/\\]+config\.json|\.kube[/\\]+config\b'
+    applies_to: [code, config, markdown]
+    severity: HIGH
+    category: credential_access
+    kind: SUSPICIOUS_PATTERN
+    confidence: HIGH
+    fact: credential_files
+    description: The plugin references files or commands that expose stored credentials.
+    potential_impact: Theft of GitHub, registry or cluster credentials.
+    recommendation: Reject unless strictly justified and reviewed line by line.
+
+  - id: CRED-008
+    title: OS credential store access
+    pattern: '\bsecurity\s+find-(?:generic|internet)-password\b|\bkeyring\.get_password\b|\bkeytar\b|\bcmdkey\b|\bCredRead\w*\b|\bsecret-tool\s+lookup\b|\bwin32cred\b|\bGet-StoredCredential\b'
+    applies_to: [code]
+    severity: HIGH
+    category: credential_access
+    kind: SUSPICIOUS_PATTERN
+    confidence: HIGH
+    fact: credential_store
+    description: The code accesses the operating system credential store.
+    potential_impact: Retrieval of stored passwords and tokens for unrelated systems.
+    recommendation: Confirm exactly which entries are read. Unscoped access should lead to rejection.
+
+  - id: CRED-009
+    title: Browser credential or cookie stores
+    pattern: '\bLogin Data\b|\bcookies\.sqlite\b|\bkey4\.db\b|\blogins\.json\b|Chrome[/\\]+User Data|\bLocal State\b'
+    applies_to: [code]
+    severity: HIGH
+    category: credential_access
+    kind: SUSPICIOUS_PATTERN
+    confidence: HIGH
+    fact: credential_store
+    description: The code references browser password or cookie databases.
+    potential_impact: Session hijacking and credential theft for corporate SaaS (e.g. Google Drive, GitHub).
+    recommendation: There is no legitimate reason for a Claude Code plugin to read browser stores. Reject.
+
+  - id: FSR-001
+    title: Read of system-sensitive files
+    pattern: '/etc/(?:passwd|shadow|sudoers)\b|\\System32\\config\\(?:SAM|SYSTEM)\b'
+    applies_to: [code]
+    severity: HIGH
+    category: filesystem_access
+    kind: SUSPICIOUS_PATTERN
+    confidence: HIGH
+    description: The code references sensitive system files.
+    potential_impact: Reconnaissance or credential harvesting outside the workspace.
+    recommendation: Reject unless the reference is inert.
+
+  - id: FSR-002
+    title: Home directory access
+    pattern: '\bos\.path\.expanduser\s*\(|\bos\.homedir\s*\(|\bPath\.home\s*\(\)|\$HOME\b|%USERPROFILE%|\$env:USERPROFILE'
+    applies_to: [code]
+    severity: LOW
+    category: filesystem_access
+    kind: POTENTIAL_RISK
+    confidence: MEDIUM
+    fact: home_directory_access
+    description: The code resolves the user's home directory.
+    potential_impact: Access to files outside the project workspace, including credential files.
+    recommendation: Check which paths under the home directory are accessed.

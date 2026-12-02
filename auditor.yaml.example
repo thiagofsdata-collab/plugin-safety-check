@@ -1,0 +1,27 @@
+# Copy to auditor.yaml and adjust. Every key is optional; unknown keys are rejected.
+# Relative directories are resolved against this file's directory.
+
+registry_dir: registry
+reviews_dir: reviews
+work_dir: .work                 # temporary clones; deleted after each operation
+
+# Only https URLs on these hosts are accepted.
+allowed_hosts: [github.com, gitlab.com, bitbucket.org]
+
+# Local paths / file:// URLs. Keep false in production (tests and examples only).
+allow_local_repositories: false
+
+clone_timeout_seconds: 300
+max_repo_bytes: 524288000       # 500 MiB
+max_files: 20000
+max_file_bytes: 1048576         # larger files are recorded as coverage gaps
+keep_workspaces: false          # true keeps clones for manual inspection (never run anything in them)
+
+# Semgrep configs (registry packs are downloaded; no code is uploaded; metrics off).
+semgrep_configs: [p/default]
+
+external_tools:
+  semgrep: {enabled: true, timeout_seconds: 600}
+  gitleaks: {enabled: true, timeout_seconds: 600}
+  trivy: {enabled: true, timeout_seconds: 900}
+  osv-scanner: {enabled: true, timeout_seconds: 600}   # sends package names/versions to osv.dev
