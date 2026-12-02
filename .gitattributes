@@ -1,0 +1,7 @@
+# Normalise line endings to LF everywhere.
+* text=auto eol=lf
+
+# Review evidence is hashed byte-for-byte (evidence-manifest.json):
+# never convert line endings, or integrity checks fail after checkout.
+reviews/** -text
+examples/reviews/** -text
