@@ -20,7 +20,7 @@ auditor registry list
 ```
 ```text
 PLUGIN         STATUS          APPROVED                         INSTALLED             PENDING                LAST_ASSESSMENT     DRIFT
-sql-formatter  UPDATE_PENDING  1.0.0 @ 78f9bfb13258 (APPROVED)  1.0.0 @ 78f9bfb13258  v1.1.0 @ da7a375872ad  CRITICAL / PARTIAL  -
+sql-formatter  UPDATE_PENDING  1.0.0 @ 03cf2c1b70ef (APPROVED)  1.0.0 @ 03cf2c1b70ef  v1.1.0 @ 2f5da897b4bb  CRITICAL / PARTIAL  -
 ```
 `LAST_ASSESSMENT` refers to the most recent assessment (here: the pending v1.1.0 candidate), not the approved version.
 

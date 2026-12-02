@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-02T02:59:11+00:00",
+  "created_at": "2026-12-02T03:23:44+00:00",
   "plugin": "sql-formatter",
-  "commit": "78f9bfb13258ab02ef299e6e597e28cb254ee49c",
+  "commit": "2f5da897b4bbb76701574a921d84abb2b388070f",
   "auditor_version": "0.1.0",
   "rule_files": {
     "dangerous_commands.yaml": "99a1fc4249cc5f69572898043f73ac95a34cd9ca876d597506949963d3a20e5a",
@@ -63,8 +63,8 @@
     }
   ],
   "artefacts": {
-    "intake.json": "20d828ae2497073fe8aa070efb23a4c55923c5138b647581d0f0e6097e4c2aa5",
-    "report.json": "1ed9e98a8491d342f5de74de9045d8199bc9618895a193a501fd30c4187a7622",
-    "report.md": "3d1af670d4724e5fd9333fe942b7f871e62682c7e316eb74855cc38ff76932d4"
+    "baseline-assessment.json": "865e95b07c14f041e2790a9c997c9c40423d7127be81f58afdb5a9c55806e8f4",
+    "report.json": "d8a2316a565c3af47cb17f1f83520d74845b78a47279a28bdd020b264020aa99",
+    "report.md": "4881337ec0bd56a3912e05819ffe0ce286a3f5ee27ed03cc03a11eaee7e76deb"
   }
 }

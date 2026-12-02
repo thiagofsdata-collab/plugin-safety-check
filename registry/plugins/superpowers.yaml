@@ -12,13 +12,13 @@ candidate:
   version: v7.0.2
   resolved_ref: refs/tags/v7.0.2
   commit: 22f0b463e7a5e579904dd6211a520321035526f7
-  detected_at: '2026-12-02T03:11:34+00:00'
+  detected_at: '2026-12-02T03:24:01+00:00'
   source: intake
 assessment:
   report_type: initial_assessment
   reviewed_version: v7.0.2
   reviewed_commit: 22f0b463e7a5e579904dd6211a520321035526f7
-  reviewed_at: '2026-12-02T03:11:39+00:00'
+  reviewed_at: '2026-12-02T03:24:07+00:00'
   report_path: reviews/superpowers/22f0b463e7a5-initial/report.json
   overall_severity: MEDIUM
   completeness: PARTIAL
@@ -39,16 +39,16 @@ monitoring:
   last_checked_at: null
 status: UNDER_REVIEW
 history:
-- at: '2026-12-02T03:11:34+00:00'
+- at: '2026-12-02T03:24:01+00:00'
   event: intake
-  actor: Thiago
+  actor: thiagofsdata-collab
   from_status: null
   to_status: PENDING_REVIEW
   commit: 22f0b463e7a5e579904dd6211a520321035526f7
   note: registered v7.0.2 (refs/tags/v7.0.2)
-- at: '2026-12-02T03:11:39+00:00'
+- at: '2026-12-02T03:24:07+00:00'
   event: automated_scan
-  actor: Thiago
+  actor: thiagofsdata-collab
   from_status: PENDING_REVIEW
   to_status: UNDER_REVIEW
   commit: 22f0b463e7a5e579904dd6211a520321035526f7

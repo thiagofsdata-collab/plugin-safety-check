@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "report_type": "initial_assessment",
-  "generated_at": "2026-12-02T02:59:11+00:00",
+  "generated_at": "2026-12-02T03:23:44+00:00",
   "auditor_version": "0.1.0",
   "plugin": {
     "name": "sql-formatter",
-    "source": "C:/Users/Thiago/projetos/plugin-safety-check/examples/upstream/sql-formatter",
+    "source": "<examples>/upstream/sql-formatter",
     "publisher": "Example Vendor",
     "expected_functionality": "Formats SQL files on request using sqlfmt",
     "requested_permissions": [
@@ -17,11 +17,11 @@
   },
   "target": {
     "requested_version": "1.0.0",
-    "resolved_ref": "refs/tags/v1.0.0",
-    "commit": "78f9bfb13258ab02ef299e6e597e28cb254ee49c",
+    "resolved_ref": null,
+    "commit": "03cf2c1b70ef05513613f150b2d128edff571da9",
     "commit_metadata": {
-      "commit": "78f9bfb13258ab02ef299e6e597e28cb254ee49c",
-      "committed_at": "2026-12-01T23:59:11-03:00",
+      "commit": "03cf2c1b70ef05513613f150b2d128edff571da9",
+      "committed_at": "2026-01-15T12:00:00Z",
       "author": "Example Vendor",
       "subject": "Release 1.0.0"
     }
@@ -353,7 +353,7 @@
       "CONDITIONALLY_APPROVED": "allowed with --conditions",
       "APPROVED": "allowed"
     },
-    "methodology": "Overall severity = highest finding severity (no numeric scoring). Context rules: +1 level for files executed automatically by hooks/MCP servers/declared commands, -1 level for test/doc/example paths; correlation rule CORR-001: sensitive-data access plus outbound network in one file is HIGH (CRITICAL if auto-executed). Completeness is INCOMPLETE if a mandatory scanner failed, PARTIAL if any area was not assessed, otherwise COMPLETE. Automated output is advisory; approval is always a human decision.",
+    "methodology": "Overall severity = highest finding severity (no numeric scoring). Context rules: +1 level for files executed automatically by hooks/MCP servers/declared commands, -1 level for test/doc/example paths; correlation rule CORR-001: sensitive-data access plus outbound network in one file is HIGH (CRITICAL if auto-executed, MEDIUM in test/doc paths). Scripts invoked by name through a wrapper from a hook count as auto-executed. Completeness is INCOMPLETE if a mandatory scanner failed, PARTIAL if any area was not assessed, otherwise COMPLETE. Automated output is advisory; approval is always a human decision.",
     "disclaimer": "Absence of findings does not mean the plugin is safe. Static analysis cannot prove the absence of malicious behaviour."
   },
   "rules": {

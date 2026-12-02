@@ -16,7 +16,7 @@
 | Expected functionality | Skills library for coding workflows (brainstorming, planning, TDD, debugging, code review). SessionStart hook injects the using-superpowers skill into every session; optional local brainstorm web server. |
 | Requested permissions | `hooks` |
 | Marketplace | obra/superpowers (.claude-plugin/marketplace.json) |
-| Report generated | 2026-12-02T03:11:39+00:00 |
+| Report generated | 2026-12-02T03:24:07+00:00 |
 | Auditor version | 0.1.0 |
 
 ## 2. Component inventory

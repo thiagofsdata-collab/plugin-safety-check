@@ -1,7 +1,7 @@
 schema_version: 1
 plugin:
   name: sql-formatter
-  source: C:/Users/Thiago/projetos/plugin-safety-check/examples/upstream/sql-formatter
+  source: <examples>/upstream/sql-formatter
   publisher: Example Vendor
   expected_functionality: Formats SQL files on request using sqlfmt
   requested_permissions:
@@ -11,31 +11,31 @@ plugin:
   marketplace: ''
 candidate:
   version: v1.1.0
-  resolved_ref: da7a375872ad476f0d249b355cd71a0e166e558f
-  commit: da7a375872ad476f0d249b355cd71a0e166e558f
-  detected_at: '2026-12-02T02:59:13+00:00'
+  resolved_ref: 2f5da897b4bbb76701574a921d84abb2b388070f
+  commit: 2f5da897b4bbb76701574a921d84abb2b388070f
+  detected_at: '2026-12-02T03:23:44+00:00'
   source: monitor
 assessment:
   report_type: update_review
   reviewed_version: v1.1.0
-  reviewed_commit: da7a375872ad476f0d249b355cd71a0e166e558f
-  reviewed_at: '2026-12-02T02:59:13+00:00'
-  report_path: examples/reviews/sql-formatter/update-78f9bfb13258-to-da7a375872ad/report.json
+  reviewed_commit: 2f5da897b4bbb76701574a921d84abb2b388070f
+  reviewed_at: '2026-12-02T03:23:44+00:00'
+  report_path: examples/reviews/sql-formatter/update-03cf2c1b70ef-to-2f5da897b4bb/report.json
   overall_severity: CRITICAL
   completeness: PARTIAL
   critical_count: 1
 approval:
   decision: APPROVED
   version: 1.0.0
-  commit: 78f9bfb13258ab02ef299e6e597e28cb254ee49c
+  commit: 03cf2c1b70ef05513613f150b2d128edff571da9
   decided_by: security-reviewer@example.com
-  decided_at: '2026-12-02T02:59:11+00:00'
+  decided_at: '2026-12-02T03:23:43+00:00'
   justification: Instruction-only skill and command. Shell access scoped to sqlfmt. No hooks, MCP servers or network access.
-  report_path: examples/reviews/sql-formatter/78f9bfb13258-initial/report.json
+  report_path: examples/reviews/sql-formatter/03cf2c1b70ef-initial/report.json
 installation:
   installed_version: 1.0.0
-  installed_commit: 78f9bfb13258ab02ef299e6e597e28cb254ee49c
-  recorded_at: '2026-12-02T02:59:12+00:00'
+  installed_commit: 03cf2c1b70ef05513613f150b2d128edff571da9
+  recorded_at: '2026-12-02T03:23:43+00:00'
   recorded_by: platform-admin@example.com
   note: Installed from internal marketplace mirror pinned to the approved commit
 rejected_commits: []
@@ -49,41 +49,41 @@ monitoring:
   check_repository_changes: true
   check_dependencies: true
   track_branch: null
-  last_checked_at: '2026-12-02T02:59:13+00:00'
+  last_checked_at: '2026-12-02T03:23:44+00:00'
 status: UPDATE_PENDING
 history:
-- at: '2026-12-02T02:59:11+00:00'
+- at: '2026-12-02T03:23:43+00:00'
   event: intake
   actor: requester@example.com
   from_status: null
   to_status: PENDING_REVIEW
-  commit: 78f9bfb13258ab02ef299e6e597e28cb254ee49c
+  commit: 03cf2c1b70ef05513613f150b2d128edff571da9
   note: registered 1.0.0 (refs/tags/v1.0.0)
-- at: '2026-12-02T02:59:11+00:00'
+- at: '2026-12-02T03:23:43+00:00'
   event: automated_scan
   actor: requester@example.com
   from_status: PENDING_REVIEW
   to_status: UNDER_REVIEW
-  commit: 78f9bfb13258ab02ef299e6e597e28cb254ee49c
+  commit: 03cf2c1b70ef05513613f150b2d128edff571da9
   note: severity MEDIUM, completeness COMPLETE
-- at: '2026-12-02T02:59:11+00:00'
+- at: '2026-12-02T03:23:43+00:00'
   event: approved
   actor: security-reviewer@example.com
   from_status: UNDER_REVIEW
   to_status: APPROVED
-  commit: 78f9bfb13258ab02ef299e6e597e28cb254ee49c
+  commit: 03cf2c1b70ef05513613f150b2d128edff571da9
   note: Instruction-only skill and command. Shell access scoped to sqlfmt. No hooks, MCP servers or network access.
-- at: '2026-12-02T02:59:12+00:00'
+- at: '2026-12-02T03:23:43+00:00'
   event: installation_recorded
   actor: platform-admin@example.com
   from_status: APPROVED
   to_status: APPROVED
-  commit: 78f9bfb13258ab02ef299e6e597e28cb254ee49c
+  commit: 03cf2c1b70ef05513613f150b2d128edff571da9
   note: Installed from internal marketplace mirror pinned to the approved commit
-- at: '2026-12-02T02:59:13+00:00'
+- at: '2026-12-02T03:23:44+00:00'
   event: update_detected
   actor: auditor-monitor
   from_status: APPROVED
   to_status: UPDATE_PENDING
-  commit: da7a375872ad476f0d249b355cd71a0e166e558f
+  commit: 2f5da897b4bbb76701574a921d84abb2b388070f
   note: 1.0.0 -> v1.1.0; change severity CRITICAL

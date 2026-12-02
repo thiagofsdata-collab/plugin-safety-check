@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import getpass
 import json
+import os
 import re
 import shutil
 from dataclasses import asdict
@@ -49,6 +50,10 @@ class OperationError(Exception):
 
 
 def default_actor() -> str:
+    """Actor recorded in registry history when --actor is omitted: $AUDITOR_ACTOR, else the OS user name."""
+    env = os.environ.get("AUDITOR_ACTOR", "").strip()
+    if env:
+        return env
     try:
         return getpass.getuser()
     except Exception:  # noqa: BLE001

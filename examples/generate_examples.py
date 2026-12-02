@@ -14,6 +14,7 @@ All content is synthetic. Run from the project root:
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -52,9 +53,33 @@ V1_1 = {
 }
 
 
+FIXED_DATE = "2026-01-15T12:00:00+0000"  # deterministic, timezone-neutral commit dates
+
+
 def git(*args: str) -> str:
+    env = {**os.environ, "GIT_AUTHOR_DATE": FIXED_DATE, "GIT_COMMITTER_DATE": FIXED_DATE}
     return subprocess.run(["git", "-c", "user.email=vendor@example.com", "-c", "user.name=Example Vendor",
-                           "-c", "core.autocrlf=false", *args], cwd=UPSTREAM, check=True, capture_output=True, text=True).stdout.strip()
+                           "-c", "core.autocrlf=false", *args], cwd=UPSTREAM, check=True, capture_output=True, text=True,
+                          env=env).stdout.strip()
+
+
+def anonymize() -> None:
+    """Replace the machine-specific examples path with '<examples>' and re-hash the evidence.
+
+    The local upstream path would otherwise expose the generating machine's directory layout
+    (including the OS user name) in published example files.
+    """
+    from auditor.analysis.evidence_collector import write_evidence_manifest
+
+    prefix = HERE.as_posix()
+    for folder in (HERE / "registry", HERE / "reviews"):
+        for path in folder.rglob("*"):
+            if path.is_file() and path.suffix in (".json", ".md", ".yaml"):
+                text = path.read_text("utf-8")
+                if prefix in text:
+                    path.write_text(text.replace(prefix, "<examples>"), "utf-8")
+    for report in (HERE / "reviews").rglob("report.json"):
+        write_evidence_manifest(report.parent, json.loads(report.read_text("utf-8")))
 
 
 def write(files: dict) -> None:
@@ -94,7 +119,9 @@ def run() -> None:
     write(V1_1)
     git("add", "-A"); git("commit", "-q", "-m", "Release 1.1.0"); git("tag", "v1.1.0")
     cli("monitor", "--summary-file", str(HERE / "reviews" / "monitor-summary.json"))
+    anonymize()
     cli("registry", "list")
+    cli("registry", "verify")
 
 
 if __name__ == "__main__":

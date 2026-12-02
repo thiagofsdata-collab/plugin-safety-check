@@ -1,4 +1,4 @@
-# Update security review: sql-formatter @ `da7a375872ad`
+# Update security review: sql-formatter @ `2f5da897b4bb`
 
 > **Automated assessment — not an approval.** Highest severity: **CRITICAL** · completeness: **PARTIAL** · recommendation: **REJECTION_RECOMMENDED**
 
@@ -8,21 +8,21 @@
 |---|---|
 | Plugin | `sql-formatter` |
 | Publisher | Example Vendor |
-| Source repository | `C:/Users/Thiago/projetos/plugin-safety-check/examples/upstream/sql-formatter` |
+| Source repository | `<examples>/upstream/sql-formatter` |
 | Reviewed version (requested) | `v1.1.0` |
-| Resolved reference | `da7a375872ad476f0d249b355cd71a0e166e558f` |
-| Commit SHA | `da7a375872ad476f0d249b355cd71a0e166e558f` |
-| Commit date / author | 2026-12-01T23:59:12-03:00 / Example Vendor |
+| Resolved reference | `2f5da897b4bbb76701574a921d84abb2b388070f` |
+| Commit SHA | `2f5da897b4bbb76701574a921d84abb2b388070f` |
+| Commit date / author | 2026-01-15T12:00:00Z / Example Vendor |
 | Expected functionality | Formats SQL files on request using sqlfmt |
 | Requested permissions | `Bash(sqlfmt:*)`, `Edit`, `Read` |
 | Marketplace | - |
-| Report generated | 2026-12-02T02:59:13+00:00 |
+| Report generated | 2026-12-02T03:23:44+00:00 |
 | Auditor version | 0.1.0 |
 
 ## Changes since the last approved version
 
-- **From:** `1.0.0` `78f9bfb13258ab02ef299e6e597e28cb254ee49c`
-- **To:** `v1.1.0` `da7a375872ad476f0d249b355cd71a0e166e558f`
+- **From:** `1.0.0` `03cf2c1b70ef05513613f150b2d128edff571da9`
+- **To:** `v1.1.0` `2f5da897b4bbb76701574a921d84abb2b388070f`
 - **Change severity:** **CRITICAL**
 
   - \[CRITICAL\] 9 new finding(s), highest CRITICAL
@@ -428,7 +428,7 @@ Files: **8** (1225 bytes). Detected types: `claude_code_plugin`, `skill`, `mcp_s
 - **Decisions permitted by policy:** REJECTED: allowed; CONDITIONALLY_APPROVED: only with --security-exception <reference> and --conditions
 - **Blocking:** 1 CRITICAL finding(s) require rejection or a documented security exception
 
-_Methodology:_ Overall severity = highest finding severity (no numeric scoring). Context rules: +1 level for files executed automatically by hooks/MCP servers/declared commands, -1 level for test/doc/example paths; correlation rule CORR-001: sensitive-data access plus outbound network in one file is HIGH (CRITICAL if auto-executed). Completeness is INCOMPLETE if a mandatory scanner failed, PARTIAL if any area was not assessed, otherwise COMPLETE. Automated output is advisory; approval is always a human decision.
+_Methodology:_ Overall severity = highest finding severity (no numeric scoring). Context rules: +1 level for files executed automatically by hooks/MCP servers/declared commands, -1 level for test/doc/example paths; correlation rule CORR-001: sensitive-data access plus outbound network in one file is HIGH (CRITICAL if auto-executed, MEDIUM in test/doc paths). Scripts invoked by name through a wrapper from a hook count as auto-executed. Completeness is INCOMPLETE if a mandatory scanner failed, PARTIAL if any area was not assessed, otherwise COMPLETE. Automated output is advisory; approval is always a human decision.
 
 > Absence of findings does not mean the plugin is safe. Static analysis cannot prove the absence of malicious behaviour.
 
@@ -448,7 +448,7 @@ _Methodology:_ Overall severity = highest finding severity (no numeric scoring).
 - **HIGH** (SEC-002 …): Require an exact version (or image digest), review that package, and register it as a separate dependency.
 - **NOT_ASSESSED** (SEC-003 …): Install/enable the missing capability and re-run the scan, or assess this area manually and record the result in the review.
 - Read every hook, MCP server command and skill/agent instruction in full before deciding.
-- If approved, install exactly commit `da7a375872ad476f0d249b355cd71a0e166e558f` and record it with `auditor record-install`.
+- If approved, install exactly commit `2f5da897b4bbb76701574a921d84abb2b388070f` and record it with `auditor record-install`.
 - Provide only dedicated, least-privilege credentials. Never corporate production tokens.
 
 ## 9. Human approval status

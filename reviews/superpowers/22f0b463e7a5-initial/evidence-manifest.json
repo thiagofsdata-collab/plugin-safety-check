@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-02T03:11:39+00:00",
+  "created_at": "2026-12-02T03:24:07+00:00",
   "plugin": "superpowers",
   "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
   "auditor_version": "0.1.0",
@@ -63,8 +63,8 @@
     }
   ],
   "artefacts": {
-    "intake.json": "6e643f62ccf2b91f80b2679a2186db11a05dca8dad462b82faac2be7e7ded563",
-    "report.json": "114c8f152f11ddccbbc967357a6afa636160aa5cb10fe75c5a1324c1c71f2ce3",
-    "report.md": "e81fa2f16aa0fe24b59bf8edd8737931a30b9ae1cc78632724a0242228c4bf41"
+    "intake.json": "cb915b30cdfb1ff5536507172b11793d1ba761cb7d5f0cf3d4416ce2b7b362d0",
+    "report.json": "3ab311c17c0a5bac5af4101d2f3ff30bd02a25d709c9dfceda42459b19e66387",
+    "report.md": "8d3720da6c049c612ca38f4acf577c60314aac75d08bb0f2b48197237a246d07"
   }
 }

@@ -144,6 +144,11 @@ See [docs/security-model.md](docs/security-model.md).
 - Dynamic analysis is a documented manual procedure, not automated ([docs/dynamic-analysis.md](docs/dynamic-analysis.md)).
 - The auditor cannot see what is actually installed on endpoints unless someone runs `verify-install` there.
 
+## Privacy note
+
+Every registry change records an actor. When `--actor` is omitted, the auditor uses `$AUDITOR_ACTOR`, or else the OS
+user name. If the registry is shared or public, set `AUDITOR_ACTOR` to a role or handle (e.g. `export AUDITOR_ACTOR=security-team`).
+
 ## Documentation
 
 - [SECURITY_POLICY.md](SECURITY_POLICY.md): policy and decision rules
@@ -156,3 +161,9 @@ See [docs/security-model.md](docs/security-model.md).
 - [docs/operating-guide.md](docs/operating-guide.md): examples and troubleshooting
 - [docs/dynamic-analysis.md](docs/dynamic-analysis.md): sandbox requirements and manual procedure
 - [docs/adr/](docs/adr/): architecture decisions
+- [CONTRIBUTING.md](CONTRIBUTING.md): adding rules, development setup
+
+## License
+
+[MIT](LICENSE). Provided "as is", without warranty: the auditor supports human security decisions and does not
+guarantee that any plugin is safe.

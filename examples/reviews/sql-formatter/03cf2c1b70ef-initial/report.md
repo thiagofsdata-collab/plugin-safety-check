@@ -1,4 +1,4 @@
-# Initial security assessment: sql-formatter @ `78f9bfb13258`
+# Initial security assessment: sql-formatter @ `03cf2c1b70ef`
 
 > **Automated assessment — not an approval.** Highest severity: **MEDIUM** · completeness: **COMPLETE** · recommendation: **HUMAN_REVIEW_REQUIRED**
 
@@ -8,15 +8,15 @@
 |---|---|
 | Plugin | `sql-formatter` |
 | Publisher | Example Vendor |
-| Source repository | `C:/Users/Thiago/projetos/plugin-safety-check/examples/upstream/sql-formatter` |
+| Source repository | `<examples>/upstream/sql-formatter` |
 | Reviewed version (requested) | `1.0.0` |
 | Resolved reference | `refs/tags/v1.0.0` |
-| Commit SHA | `78f9bfb13258ab02ef299e6e597e28cb254ee49c` |
-| Commit date / author | 2026-12-01T23:59:11-03:00 / Example Vendor |
+| Commit SHA | `03cf2c1b70ef05513613f150b2d128edff571da9` |
+| Commit date / author | 2026-01-15T12:00:00Z / Example Vendor |
 | Expected functionality | Formats SQL files on request using sqlfmt |
 | Requested permissions | `Bash(sqlfmt:*)`, `Edit`, `Read` |
 | Marketplace | - |
-| Report generated | 2026-12-02T02:59:11+00:00 |
+| Report generated | 2026-12-02T03:23:43+00:00 |
 | Auditor version | 0.1.0 |
 
 ## 2. Component inventory
@@ -128,7 +128,7 @@ _None._
 - **Automated recommendation:** HUMAN_REVIEW_REQUIRED — No blocking automated findings. A human reviewer must still confirm behaviour matches the declared functionality.
 - **Decisions permitted by policy:** REJECTED: allowed; CONDITIONALLY_APPROVED: allowed with --conditions; APPROVED: allowed
 
-_Methodology:_ Overall severity = highest finding severity (no numeric scoring). Context rules: +1 level for files executed automatically by hooks/MCP servers/declared commands, -1 level for test/doc/example paths; correlation rule CORR-001: sensitive-data access plus outbound network in one file is HIGH (CRITICAL if auto-executed). Completeness is INCOMPLETE if a mandatory scanner failed, PARTIAL if any area was not assessed, otherwise COMPLETE. Automated output is advisory; approval is always a human decision.
+_Methodology:_ Overall severity = highest finding severity (no numeric scoring). Context rules: +1 level for files executed automatically by hooks/MCP servers/declared commands, -1 level for test/doc/example paths; correlation rule CORR-001: sensitive-data access plus outbound network in one file is HIGH (CRITICAL if auto-executed, MEDIUM in test/doc paths). Scripts invoked by name through a wrapper from a hook count as auto-executed. Completeness is INCOMPLETE if a mandatory scanner failed, PARTIAL if any area was not assessed, otherwise COMPLETE. Automated output is advisory; approval is always a human decision.
 
 > Absence of findings does not mean the plugin is safe. Static analysis cannot prove the absence of malicious behaviour.
 
@@ -144,7 +144,7 @@ _Methodology:_ Overall severity = highest finding severity (no numeric scoring).
 ## 8. Recommendations
 
 - Read every hook, MCP server command and skill/agent instruction in full before deciding.
-- If approved, install exactly commit `78f9bfb13258ab02ef299e6e597e28cb254ee49c` and record it with `auditor record-install`.
+- If approved, install exactly commit `03cf2c1b70ef05513613f150b2d128edff571da9` and record it with `auditor record-install`.
 - Provide only dedicated, least-privilege credentials. Never corporate production tokens.
 
 ## 9. Human approval status

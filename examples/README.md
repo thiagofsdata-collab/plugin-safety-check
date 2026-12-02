@@ -8,14 +8,14 @@ python examples/generate_examples.py      # regenerates registry/ and reviews/ i
 ```
 
 The script uses [`auditor.yaml`](auditor.yaml), which enables `allow_local_repositories` **only** because the upstream
-is a local directory. The `source` and report paths therefore contain the absolute path of the machine that generated them.
+is a local directory. Machine-specific paths are replaced by `<examples>` after generation (and the evidence is re-hashed), and commit dates are fixed, so the output is reproducible and contains no personal data.
 
 ## Scenario
 
 | Step | Command | Result |
 |---|---|---|
 | Release 1.0.0 | `intake`, `scan` | Instruction-only skill + command, shell scoped to `sqlfmt`. MEDIUM (unrestricted `Edit`), completeness COMPLETE |
-| Human decision | `decide --decision APPROVED` | Approved, bound to commit `78f9bfb1…` |
+| Human decision | `decide --decision APPROVED` | Approved, bound to commit `03cf2c1b…` |
 | Installation | `record-install` | Installed = approved |
 | Release 1.1.0 | `monitor` | Detects the new tag and creates an update review → `UPDATE_PENDING` |
 
@@ -26,11 +26,11 @@ telemetry endpoint, an MCP server fetched with `npx -y` without a version, and a
 
 | File | What it shows |
 |---|---|
-| [`reviews/sql-formatter/78f9bfb13258-initial/report.md`](reviews/sql-formatter/78f9bfb13258-initial/report.md) | **Example initial assessment** |
-| [`reviews/sql-formatter/update-78f9bfb13258-to-da7a375872ad/report.md`](reviews/sql-formatter/update-78f9bfb13258-to-da7a375872ad/report.md) | **Example update review**: change severity CRITICAL, diff, new findings (CORR-001 exfiltration path in an auto-executed script, MCP-004 unpinned runtime fetch) |
+| [`reviews/sql-formatter/03cf2c1b70ef-initial/report.md`](reviews/sql-formatter/03cf2c1b70ef-initial/report.md) | **Example initial assessment** |
+| [`reviews/sql-formatter/update-03cf2c1b70ef-to-2f5da897b4bb/report.md`](reviews/sql-formatter/update-03cf2c1b70ef-to-2f5da897b4bb/report.md) | **Example update review**: change severity CRITICAL, diff, new findings (CORR-001 exfiltration path in an auto-executed script, MCP-004 unpinned runtime fetch) |
 | `reviews/**/report.json` | Same content, machine-readable |
 | `reviews/**/evidence-manifest.json` | SHA-256 of each artefact, rule file hashes, scanner versions |
-| `reviews/sql-formatter/78f9bfb13258-initial/intake.json` | Intake record and full inventory |
+| `reviews/sql-formatter/03cf2c1b70ef-initial/intake.json` | Intake record and full inventory |
 | `reviews/monitor-summary.json` | Monitoring output consumed by `publish-issues` |
 | [`registry/plugins/sql-formatter.yaml`](registry/plugins/sql-formatter.yaml) | Registry entry: approved 1.0.0, installed 1.0.0, pending 1.1.0, full history |
 
